@@ -19,7 +19,7 @@ Rope r = new Rope();
 
 
 void setup() {
-	size(800,800,P3D);
+	size(800,800,P2D);
 	// can work in P2D too !!!!
 	// size(800,800,P2D);
 	println(r.VERSION);
@@ -29,6 +29,7 @@ void setup() {
 		vec3 a = new vec3().rand(-1,1).mult(random(20,width/2));
 		vec3 b = new vec3().rand(-1,1).mult(random(20,width/2));
 		vec3 c = new vec3().rand(-1,1).mult(random(20,width/2));
+		println(a,b,c);
 		faces[i] = new R_Face(this,a,b,c);
 		if(i%2 == 0) {
 			faces[i].set_fill(r.BLOOD);

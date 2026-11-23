@@ -36,8 +36,8 @@ void draw() {
   boolean print_file_is = true;
 	String [] ext = {"jpg", "jpeg", "webp"};
 	String path = folder.get_folder_path();
-  folder.explore_folder(path, explore_sub_folder); // if you don't add extension only folders is added to list folder.
-	// folder.explore_folder(path, explore_sub_folder, ext);
+  // folder.explore_folder(path, explore_sub_folder); // if you don't add extension only folders is added to list folder.
+	folder.explore_folder(path, explore_sub_folder, ext);
   // folder.explore_folder(path, explore_sub_folder, print_file_is, ext);
 
 	if(folder.get_files() != null) {

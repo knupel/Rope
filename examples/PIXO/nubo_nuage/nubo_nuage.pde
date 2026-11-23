@@ -1,8 +1,8 @@
 /**
  * 
  * create a cloud, nubo in Esperanto
- * 2021-2023
- * v 0.0.1
+ * 2021-2026
+ * v 0.0.2
  * 
  * */
 
@@ -16,6 +16,7 @@ Rope r = new Rope();
 
 void setup() {
 	size(400,400, P2D);
+	// pixelDensity(1);
 	background(r.BLACK);
 	nuage = new R_Nubo(this);
 	// position
@@ -27,14 +28,18 @@ void setup() {
 
 	// projection
 	float dist_min = 0; // work with Chaos for the other the value stay 0
-	float dist_max = 10;
+	float dist_max = width/2;
 	nuage.set_field(dist_min, dist_max);
 
 	// type of algorithm for the rendering
-	int type = r.MAD; // MAD, CHAOS, SPIRAL, LINE, POLYGON
+	// int type = r.MAD; 
+	// int type = r.CHAOS;
+	// int type = r.SPIRAL;
+	// int type = r.LINE; // buggé dans les mode audelà de 5
+	// int type = r.POLYGON;
 	nuage.set_algo(type);
-	nuage.set_step(2);
-	nuage.set_mode(1);
+	nuage.set_step(8);
+	nuage.set_mode(9);
 
 	// iteration or num of point
 	int num = 50;
@@ -51,7 +56,8 @@ void draw() {
 	for(int i = 0 ; i < nuage.get_iter() ; i++) {
 		nuage.update(i);
 		if(nuage.pixel_is()) {
-			set((int)nuage.x(),(int)nuage.y(),r.RED);
+			// need to multiply by 2, because the PixelDensity is 2 in Processing 4.7.2
+			set((int)nuage.x() *2,(int)nuage.y() *2, r.RED);
 		}
 	}
 }

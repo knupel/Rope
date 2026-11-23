@@ -54,20 +54,6 @@ public class R_Graphic extends BigBang {
 	}
 
 
-	/**
-	 * Secure the place of window when fullScreen is used with processing 4.5.2
-	 * 
-	 */
-	// public void fullScreen_secure_place() {
-	// 	GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
-	// 	GraphicsDevice[] devices = env.getScreenDevices();
-	// 	Rectangle rect = devices[pa.sketchDisplay() -1].getDefaultConfiguration().getBounds();
-	// 	pa.surface.setLocation(0,0);
-	// 	int x = (int)rect.getX();
-	// 	int y = (int)rect.getY();
-	// 	pa.surface.setLocation(x,y);
-	// }
-
 
 
   

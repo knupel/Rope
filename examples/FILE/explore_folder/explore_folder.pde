@@ -1,12 +1,11 @@
 
 /**
 * explore folder
-* Copyleft (c) 2023-2023
+* Copyleft (c) 2023-2026
+* V 0.2.3
 * @author @knupel
 * @see https://github.com/knupel/Rope 
 * 
-* V 0.2.2
-* 2019-2023
 *
 * void explore_folder(String path, String... extension);
 * void explore_folder(String path, boolean check_sub_folder, String... extension);
@@ -36,8 +35,8 @@ void draw() {
   boolean print_file_is = true;
 	String [] ext = {"jpg", "jpeg", "webp"};
 	String path = folder.get_folder_path();
-  folder.explore_folder(path, explore_sub_folder); // if you don't add extension only folders is added to list folder.
-	// folder.explore_folder(path, explore_sub_folder, ext);
+  // folder.explore_folder(path, explore_sub_folder); // if you don't add extension only folders is added to list folder.
+	folder.explore_folder(path, explore_sub_folder, ext);
   // folder.explore_folder(path, explore_sub_folder, print_file_is, ext);
 
 	if(folder.get_files() != null) {
@@ -46,6 +45,7 @@ void draw() {
     println("FILES:");
 		for(File file : folder.get_files()) {
 		 	println(file);
+			println(file.getName());
 		}
 
     println("FOLDERS:");

@@ -7,7 +7,7 @@
  *  |_| \_\  \___/  |_ |   |______/
  * 
  * R_Line2D class
- * v 1.1.0
+ * v 1.1.1
  * 2019-2026
  * @author Knupel / Stanislas Marçais
  * @see https://github.com/knupel/Rope
@@ -29,6 +29,8 @@ import rope.vector.ivec6;
 import rope.vector.vec;
 import rope.vector.vec2;
 import rope.vector.vec3;
+
+
 
 
 
@@ -248,8 +250,8 @@ public class R_Line2D extends R_Graphic {
 
 
 
-  /////////////////////////////
-  // SET POS TEMPORARLY
+  ////////////////////////
+  // SET POS TEMPORARY
   ///////////////////////
 
   //////////////////////
@@ -471,6 +473,14 @@ public class R_Line2D extends R_Graphic {
   ///////////////////////////////
   // GET POINT
   //////////////////////////////
+
+  /**
+   * 
+   * @return the pair of `a` and  `b` vec3 that form the line
+   */
+  public R_Pair<vec3,vec3> get_pair() {
+    return new R_Pair<vec3,vec3>(this.a.copy(), this.b.copy());
+  }
 
   /**
    * projected point on the line, the distance is calculated by multiplication the distance line by the normal argument
@@ -815,6 +825,7 @@ public class R_Line2D extends R_Graphic {
     pts[i] = this.get_point((float)arr_norm[i]).copy();
     pts[i+1] = this.get_point((float)arr_norm[i+1]).copy();
     R_Line2D l = new R_Line2D(this.pa, pts[i], pts[i+1]);
+    l.id(this.id());
     buf.add(l);
   }
   R_Line2D [] res = new R_Line2D[buf.size()];
@@ -869,11 +880,12 @@ public class R_Line2D extends R_Graphic {
    * @return true if coordinate of vec a() and vec b() is a same of the target R_Line2D .
    */
   public boolean equals(R_Line2D target, boolean strict_is) {
+    if(this.dist() != target.dist()) return false;
     boolean is = false;
     boolean aa_is = target.a().equals(this.a());
     boolean bb_is = target.b().equals(this.b());
     if(strict_is) {
-      if( aa_is && bb_is) is = true; 
+      if( aa_is && bb_is) return true; 
     } else {
       if(aa_is && bb_is) is = true;
       boolean ab_is = target.a().equals(this.b());

@@ -22,8 +22,11 @@ boolean img_is = false;
 
 void setup() {
 	size(800,600, P2D);
+	println("0 je suis là");
 	input = new R_Input(this);
+	println("1 je suis là");
 	input.select_input(type);
+	println("2 je suis là");
 }
 
 void draw() {
