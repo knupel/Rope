@@ -1,3 +1,11 @@
+/**
+* Make a shape Face – Triangle.
+* tranform this triangle shace in a pixel array
+* v 0.0.1
+* 2026-2026
+*/
+
+
 import rope.mesh.R_Face;
 import rope.pixo.R_Pix;
 import rope.vector.vec2;
@@ -7,8 +15,8 @@ import rope.core.Rope;
 Rope r = new Rope();
 
 void setup() {
-  pixelDensity(1);
-  size(800,800);
+  // pixelDensity(2);
+  size(800,800,P2D);
   triangle_impl();
 }
 
@@ -66,19 +74,14 @@ void create_pixel_list(R_Face f) {
       }
       // buffer_pix[i].fill(r.BLOOD);
       
-      int c = r.BLOOD;
-      if(r.in_polygon(f.get(), new vec2(mouseX,mouseY))) {
-         c = r.YELLOW;
-      }
-      set((int)buffer_pix[i].x(), (int)buffer_pix[i].y(), c);
+      // int c = r.BLOOD;
+      // if(r.in_polygon(f.get(), new vec2(mouseX,mouseY))) {
+      //    c = r.YELLOW;
+      // }
+      // set((int)buffer_pix[i].x(), (int)buffer_pix[i].y(), c);
 
     }
     
-
-    //buffer_pix[i] = new R_Pix(x + coord.x(), y + coord.y(), w, h);
-    // rect(coord.x(), coord.y(), coord.z(), coord.w());
-    // println("triangle size", good.size());
-
     for(R_Pix p : good) {
       set((int)p.x(), (int)p.y(), r.YELLOW);
     }
@@ -112,7 +115,6 @@ ivec4 get_rectangle_from_face(R_Face f) {
     int h = max_y - min_y;
     return new ivec4(min_x, min_y, w, h);
 }
-
 
 
 vec2 pos_calc(int x, int y, int diam) {
