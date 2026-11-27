@@ -6,7 +6,7 @@
 	* Variable shared throughout rope.core.
 	* *
 	* Rope constants
-	* v 1.1.8
+	* v 1.1.9
 	* @author @knupel
 	* @see https://github.com/knupel/rope
 	* @see https://en.wikipedia.org/wiki/Mathematical_constant
@@ -16,7 +16,7 @@ package rope.core;
 import java.awt.event.KeyEvent;
 
 public interface R_Constants {
-	static final String VERSION = "Rope 0.17.0.52 \nProcessing 4.5.7";
+	static final String VERSION = "Rope 0.17.0.53 \nProcessing 4.5.8";
 
 	static final String P2D = "processing.opengl.PGraphics2D";
 	static final String P3D = "processing.opengl.PGraphics3D";

@@ -1,4 +1,9 @@
+\* version 53
+> Go to Processing 4.5.8
+
+
 \* version 52
+> Go to Processing 4.4
 
 > add new package <geo> to create world with geolocical logic !
 > add class `R_Tectos` with function()
@@ -62,7 +67,7 @@
 
 
 \* version 51
-> Go to Processing 4.5.7
+> Go to Processing 4.3
 
 > R_UTILS
 > add function `reverse_copy(T [] arr)`
