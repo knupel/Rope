@@ -7,7 +7,7 @@ import rope.core.Rope;
 Rope r = new Rope();
 
 void setup() {
-  pixelDensity(2);
+  pixelDensity(1);
   size(800,800);
   triangle_impl();
 }
@@ -41,7 +41,6 @@ void triangle_impl() {
 void create_pixel_list(R_Face f) {
     pix_triangle_list.clear();
     int ratio = pixelDensity;
-    println("pixel Density", ratio);
     
     ivec4 coord = get_rectangle_from_face(f);
     int w = coord.z();
@@ -49,31 +48,50 @@ void create_pixel_list(R_Face f) {
     int x = coord.x();
     int y = coord.y();
     R_Pix [] buffer_pix = new R_Pix[w * h * ratio * ratio];
-    println("len", buffer_pix.length);
+    ArrayList<R_Pix> good = new ArrayList<R_Pix>();
+    ArrayList<R_Pix> bad = new ArrayList<R_Pix>();
     buffer_pix[0] = new R_Pix(coord.x(), coord.y(), w, h);
     for(int i = 1 ; i < buffer_pix.length ; i++) {
       x = i%(w * ratio);
       if(x== 0) y++;
-
       int rx = x + (coord.x() * ratio);
-      int ry = y + coord.y();
-
-
-      // int rx = x  + coord.x();
-      // int ry = y;
-
-      // int rx = (x *ratio) + (coord.x() *ratio);
-      // int ry = y *ratio ;
-
+      int ry = y;
+      if(ratio == 2) ry = y + coord.y();
+      // int ry = y + coord.y();
       buffer_pix[i] = new R_Pix(rx, ry, w, h);
+      if(r.in_polygon(f.get(), new vec2(rx / ratio, ry / ratio))) {
+        good.add(new R_Pix(rx,ry,w,h));
+      } else {
+        bad.add(new R_Pix(rx,ry,w,h));
+      }
       // buffer_pix[i].fill(r.BLOOD);
-      set((int)buffer_pix[i].x(), (int)buffer_pix[i].y(), r.BLOOD);
+      
+      int c = r.BLOOD;
+      if(r.in_polygon(f.get(), new vec2(mouseX,mouseY))) {
+         c = r.YELLOW;
+      }
+      set((int)buffer_pix[i].x(), (int)buffer_pix[i].y(), c);
 
     }
-    ellipse(coord.x(), coord.y(), 20,20);
+    
+
     //buffer_pix[i] = new R_Pix(x + coord.x(), y + coord.y(), w, h);
     // rect(coord.x(), coord.y(), coord.z(), coord.w());
+    // println("triangle size", good.size());
 
+    for(R_Pix p : good) {
+      set((int)p.x(), (int)p.y(), r.YELLOW);
+    }
+
+    for(R_Pix p : bad) {
+      set((int)p.x(), (int)p.y(), r.CYAN);
+    }
+
+    f.fill_is(true);
+    f.stroke_is(true);
+    f.noFill();
+    f.stroke(r.BLACK);
+    f.thickness(1);
     f.show();
 }
 
