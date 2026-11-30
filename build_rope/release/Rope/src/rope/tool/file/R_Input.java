@@ -6,9 +6,9 @@
  *  | |  \  \ \   / |  |/  |  |____
  *  |_| \_\  \___/  |_ |   |______/
  * 
- * Copyleft (c) 2021-2023
+ * Copyleft (c) 2021-2026
 * class R_Input
-* v 0.1.2
+* v 0.1.3
 * @author Knupel / Stanislas Marçais
 * @see https://github.com/knupel/Rope
 */
@@ -18,6 +18,9 @@ package rope.tool.file;
 import rope.core.BigBang;
 import processing.core.PApplet;
 
+// Les deux lignes sont supprimées quand on essaye de sauvegarder avec VS code, car il trouve qu'on ne peut pas les importer
+// import java.awt.FileDialog;
+// import java.awt.Frame;
 import java.awt.FileDialog;
 import java.awt.Frame;
 

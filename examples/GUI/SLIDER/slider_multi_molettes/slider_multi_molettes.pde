@@ -1,16 +1,14 @@
 /**
 * GUI CROPE EXAMPLE
-* Processing 3.5.4
-* Rope Library 0.12.1.41
 *
-* 2016-2021
-* v 1.2.1
+* 2016-2026
+* v 1.2.3
 * multi slider multi molette
 *
 */
 import rope.gui.slider.R_Slider;
 import rope.vector.vec2;
-import rope.R_State.State;
+import rope.utils.R_State.State;
 
 
 int x = 20 ;

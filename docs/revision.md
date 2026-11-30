@@ -1,6 +1,7 @@
 \* version 53
 > Go to Processing 4.5.8
 
+> activate the function event_is() in class `R_Crope`
 
 \* version 52
 > Go to Processing 4.4
@@ -10,15 +11,12 @@
 > add class `R_Lithos` with function()
 > add class `R_Plate` with function()
 
-
-
 > R_Shape
 > add function `get_lines`
 > remove deprecated function `add()`
 > add function `boolean in_polygon(vec pos)`
 > add function `boolean in_perimeter(vec pos, int marge)`
 > add function `boolean in_polygon(vec pos, int marge)`
-
 
 > R_Constants
 > change EULER become a double variable

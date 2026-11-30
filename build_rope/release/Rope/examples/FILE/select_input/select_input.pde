@@ -1,6 +1,6 @@
 /**
 * Load input
-* Copyleft (c) 2023-2023
+* Copyleft (c) 2023-2026
 * @author @knupel
 * @see https://github.com/knupel/Rope
 *
@@ -26,6 +26,9 @@ void setup() {
 	input = new R_Input(this);
 	println("1 je suis là");
 	input.select_input(type);
+	// GROS BUG avec R_Input du à l'impossibilité de compilé
+	// une nouvelle version de R_Input car il y a un soucis avec l'import de 
+	// la class java.awt.Frame et java.awt.FileDialog qui ne veulent pas être importée.
 	println("2 je suis là");
 }
 

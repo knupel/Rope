@@ -26,7 +26,7 @@
 import rope.gui.bar.R_Apple_Bar;
 import rope.gui.bar.R_Happen;
 import java.awt.event.ActionEvent;
-import rope.R_State.State;
+import rope.utils.R_State.State;
 
 R_Apple_Bar cb;
 

@@ -1547,6 +1547,7 @@ public class R_Graphic extends BigBang {
 	/**
 	 * This Processing clone method, add check if any PGraphics is active, and if it's a case work ont it
 	 *  */	
+	
 	public void beginShape() {
 		if(other != null) {
 			other.beginShape();

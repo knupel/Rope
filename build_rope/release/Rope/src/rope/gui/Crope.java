@@ -3,7 +3,7 @@
 
 * @author Knupel / Stanislas Marçais
 * https://github.com/knupel/Rope
-* v 1.6.3
+* v 1.6.5
 * Copyleft (c) 2018-2026
 */
 
@@ -159,7 +159,7 @@ abstract public class Crope extends R_Graphic {
 
   // event
 
-  private boolean event_is() {
+  public boolean event_is() {
     return this.event;
   }
 

@@ -6,7 +6,7 @@
 */
 
 import rope.gui.slider.R_Slider;
-import rope.R_State.State;
+import rope.utils.R_State.State;
 import rope.gui.R_Board;
 import rope.core.Rope;
 import rope.vector.vec2;
