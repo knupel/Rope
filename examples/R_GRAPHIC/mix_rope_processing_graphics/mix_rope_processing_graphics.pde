@@ -45,15 +45,15 @@ void draw() {
   // if(keyPressed && key == 'b') {
   //   rope_g.background(r.CYAN);
   // }
-  pass_graphic_system();
-  processing_g.loadPixels();
-  for(int i = 0 ; i < processing_g.pixels.length ; i++) {
-    if(alpha(processing_g.pixels[i]) > 0) {
-      // println("PPPPPP_GGGGGGG J'EXISTE'", alpha(processing_g.pixels[i]));
-    } else {
-      println("PPPPPP_GGGGGGG je n'existe pas'", alpha(processing_g.pixels[i]));
-    }
-  }
+  pass_graphic_system(true);
+  // processing_g.loadPixels();
+  // for(int i = 0 ; i < processing_g.pixels.length ; i++) {
+  //   if(alpha(processing_g.pixels[i]) > 0) {
+  //     // println("PPPPPP_GGGGGGG J'EXISTE'", alpha(processing_g.pixels[i]));
+  //   } else {
+  //     println("PPPPPP_GGGGGGG je n'existe pas'", alpha(processing_g.pixels[i]));
+  //   }
+  // }
   
   image(processing_g,0,0);
   // here we display the preview
@@ -61,7 +61,7 @@ void draw() {
 }
 
 
-void pass_graphic_system() {
+void pass_graphic_system(boolean refresh) {
   rope_g.pass_graphic(processing_g);
   rope_g.beginDraw();
   for(R_Face f : faces) {
@@ -91,14 +91,19 @@ void keyPressed() {
     // buffer.image(processing_g,0,0);
     processing_g.loadPixels();
     g.loadPixels();
+    int yes = 0;
+    int no = 0;
     println(processing_g.pixels[200],alpha(processing_g.pixels[200]));
     println("len",processing_g.pixels.length);
     for(int i = 0 ; i < g.pixels.length ; i++) {
       if(alpha(processing_g.pixels[i]) > 0) {
-        println("j'existe et je copie");
+        yes++;
         g.pixels[i] = processing_g.pixels[i];
+      } else {
+        no++;
       }
     }
+    println("yes", yes, "no", no);
     g.updatePixels();
     faces.clear();
 
