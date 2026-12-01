@@ -15,56 +15,93 @@ ArrayList<R_Face> faces = new ArrayList<R_Face>();
 Rope r = new Rope();
 R_Graphic rope_g;
 PGraphics processing_g;
-PImage buffer;
+PGraphics buffer;
 
 
 void setup() {
   size(500,500,P2D);
   create_face();
-  // pixelDensity(1);
-  // buffer = createImage(width * pixelDensity,height * pixelDensity,ARGB);
-  // buffer = createImage(width,height,ARGB);
   processing_g = createGraphics(width,height,P2D);
   rope_g = new R_Graphic(this);
+  // buffer = createImage(width,height, ARGB);
 }
 
 void draw() {
-  // if(keyPressed && key =='a') {
-  //   background(255,0,0);
-  //   ellipse(mouseX,mouseY,50,50);
-  // } else if(keyPressed && key =='z'){
-  //   background(255,0,0);
-  //   rope_g.pass_graphic(processing_g);
-  //   rope_g.beginDraw();
-  //   rope_g.ellipse(mouseX,mouseY,50,50);
-  //   rope_g.endDraw();
-  //   image(processing_g,0,0);
-  // } else if(keyPressed && key == 'e') {
-  //   background(255,0,0);
-  //   for(R_Face f : faces) {
-  //     f.show();
-  //   }
-
-  // }
   background(255,0,0);
-  rope_g.pass_graphic(processing_g);
-  println(rope_g);
-  rope_g.beginDraw();
-  rope_g.background(r.CYAN);
-  for(R_Face f : faces) {
-    f.show();
+  //   for(R_Face f : faces) {
+  //   f.show();
+  // }
+  // loadPixels();
+  // for(int i = 0 ; i < pixels.length ; i++) {
+  //   if(alpha(pixels[i]) > 0) {
+  //     // println("j'existe et j'affiche'", alpha(pixels[i]));
+  //   } else {
+  //     println("GGGGGGG je n'existe pas'", alpha(pixels[i]));
+  //   }
+  // }
+
+  // here we set the copy for the future
+
+  // if(keyPressed && key == 'b') {
+  //   rope_g.background(r.CYAN);
+  // }
+  pass_graphic_system();
+  processing_g.loadPixels();
+  for(int i = 0 ; i < processing_g.pixels.length ; i++) {
+    if(alpha(processing_g.pixels[i]) > 0) {
+      // println("PPPPPP_GGGGGGG J'EXISTE'", alpha(processing_g.pixels[i]));
+    } else {
+      println("PPPPPP_GGGGGGG je n'existe pas'", alpha(processing_g.pixels[i]));
+    }
   }
-  rope_g.endDraw();
+  
+  image(processing_g,0,0);
+  // here we display the preview
 
 }
 
+
+void pass_graphic_system() {
+  rope_g.pass_graphic(processing_g);
+  rope_g.beginDraw();
+  for(R_Face f : faces) {
+    f.pass_graphic(processing_g);
+    f.show();
+  }
+  rope_g.endDraw();
+}
+
+
 void mousePressed() {
-  faces.clear();
+  // image(processing_g,0,0);
+  
 }
 
 void keyPressed() {
   if(key == 'n') {
     create_face();
+  }
+
+  // paste and clear
+  if(key == 'v') {
+    for(R_Face f : faces) {
+      f.pass_graphic(processing_g);
+      f.show();
+    }
+    // buffer.image(processing_g,0,0);
+    processing_g.loadPixels();
+    g.loadPixels();
+    println(processing_g.pixels[200],alpha(processing_g.pixels[200]));
+    println("len",processing_g.pixels.length);
+    for(int i = 0 ; i < g.pixels.length ; i++) {
+      if(alpha(processing_g.pixels[i]) > 0) {
+        println("j'existe et je copie");
+        g.pixels[i] = processing_g.pixels[i];
+      }
+    }
+    g.updatePixels();
+    faces.clear();
+
   }
 }
 
