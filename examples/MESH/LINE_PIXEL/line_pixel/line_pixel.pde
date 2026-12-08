@@ -40,7 +40,7 @@ void setup() {
 
 void draw() {
   println("FPS", (int)frameRate);
-  background(r.ELEPHANT);
+  background(r.TENEBRE);
   stroke(255);
   if(!mousePressed) {
     a.show_pixels(); // static, before use it, it's necessry to use function set_pixels(float normal_position, int ... colour_arg) 
@@ -57,7 +57,8 @@ void draw() {
     a.show_pixels_x2(density_a); // dynamic
     b.set_palette(r.RED);
     b.show_pixels_x2(density_b, thickness_b); // dynamic
-    c.set_palette(r.MAGENTA, r.YELLOW);
+    c.set_palette(r.YELLOW);
+    // c.set_palette(r.MAGENTA, r.YELLOW);
     c.show_pixels_x2(density_c, thickness_c); // dynamic
   }
 }

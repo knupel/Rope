@@ -1,14 +1,13 @@
 /**
 * R_Pixo class
-* v 0.3.1
-* 2021-2021
-* @author @stanlepunk
-* @see https://github.com/StanLepunK/Rope
+* v 0.4.0
+* 2021-2026
+* @author @knupel
+* @see https://github.com/knupel/Rope
 */
 
 package rope.pixo;
 
-import processing.core.PApplet;
 import rope.pixo.R_Pix;
 import rope.vector.vec3;
 
@@ -27,6 +26,12 @@ public class R_Pixo extends R_Pix {
 		this.size = new vec3(1);
 		this.angle = 0;
 	}
+
+		public R_Pixo(int x, int y, int width, int height) {
+			super(x,y,width, height);
+			this.size = new vec3(1);
+			this.angle = 0;
+  }
 
 
 

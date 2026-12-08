@@ -1,6 +1,6 @@
 /**
  * 
- * passGraphic() with special operation from rope
+ * passGraphic() use to copy shape to pixel rendering
  * v 0.0.1
  * 2026-2026
  *
@@ -48,22 +48,18 @@ void keyPressed() {
 
   // paste and clear
   if(key == 'v') {
-    for(R_Face f : faces) {
-      f.pass_graphic(processing_g);
-      f.show();
-    }
+    // for(R_Face f : faces) {
+    //   f.pass_graphic(processing_g);
+    //   f.show();
+    // }
     processing_g.loadPixels();
     g.loadPixels();
-    // g.background(r.BLOOD);
     int yes = 0;
     int no = 0;
-    println(processing_g.pixels[200],alpha(processing_g.pixels[200]));
-    println("len",processing_g.pixels.length);
     for(int i = 0 ; i < g.pixels.length ; i++) {
       if(alpha(processing_g.pixels[i]) > 0) {
         yes++;
         g.pixels[i] = processing_g.pixels[i];
-        // g.pixels[i] = r.BLACK;
       } else {
         g.pixels[i] = r.BLOOD;
         no++;

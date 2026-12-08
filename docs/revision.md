@@ -3,6 +3,9 @@
 
 > activate the function event_is() in class `R_Crope`
 
+
+> add contructor to class `R_Pixo` to equalize with class `R_Pix`
+
 \* version 52
 > Go to Processing 4.4
 
