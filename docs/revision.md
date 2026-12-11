@@ -1,10 +1,22 @@
-\* version 53
+\* version 53 || start begin december 2026
 > Go to Processing 4.5.8
 
+> R_CROPE
 > activate the function event_is() in class `R_Crope`
 
+> R_Impact
+> update `R_Impact` by removing Deprecated function
+
+> R_Line2D
+> variable `bvec2 use_gradient_is` become `boolean use_gradient_is`
+> remove deprecated function `set_palette()`
+> add function `void use_gradient_is(boolean is)`
 
 > add contructor to class `R_Pixo` to equalize with class `R_Pix`
+
+
+
+
 
 \* version 52
 > Go to Processing 4.4

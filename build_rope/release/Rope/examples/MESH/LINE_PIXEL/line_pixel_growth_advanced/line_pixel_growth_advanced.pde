@@ -83,7 +83,7 @@ void set_shape() {
 		}
 		R_Line2D line = lines[i];
 
-		line.set_palette(r.LUNE);
+		line.palette(r.LUNE);
 		line.set_pixels(1.0, 1.0);
 		int level = 20;
 		int step = 2;

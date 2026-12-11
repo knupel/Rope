@@ -7,8 +7,8 @@
  *  |_| \_\  \___/  |_ |   |______/
  * 
  * R_Impact
- * v 0.4.2
- * 2022-2023
+ * v 0.4.3
+ * 2022-2026
  * @author @knupel
  * @see https://github.com/knupel/Rope
 */
@@ -18,13 +18,12 @@ package rope.costume;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-
 import processing.core.PApplet;
-import rope.pixo.R_Pix;
 import rope.core.R_Graphic;
 import rope.mesh.R_Line2D;
 import rope.mesh.R_Node;
 import rope.mesh.R_Shape;
+import rope.pixo.R_Pix;
 import rope.tool.R_Puppet2D;
 import rope.utils.R_Pair;
 import rope.vector.bvec2;
@@ -35,7 +34,7 @@ import rope.vector.vec2;
 import rope.vector.vec3;
 import rope.vector.vec5;
 
-import processing.core.PApplet;
+
 
 public class R_Impact extends R_Graphic {
 	// BUILD
@@ -2362,7 +2361,7 @@ public class R_Impact extends R_Graphic {
 			// distri_absord_pixel
 			line.mode_abscissa(mode_abs_pixel.x(), mode_abs_pixel.y());
 			line.mode_ordinate(mode_ord_pixel.x(), mode_ord_pixel.y());
-			line.set_palette(pix_colour);
+			line.palette(pix_colour);
 			line.set_pixels(x, y);
 			// line.set_pixels(x, y, pix_colour);
 			evolution_impl(line);

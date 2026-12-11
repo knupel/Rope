@@ -2,7 +2,7 @@
 * GUI CROPE EXAMPLE
 *
 * 2021-2026
-* v 0.0.3
+* v 0.0.4
 * slider classic with setting
 */
 import rope.gui.slider.R_Slider;
@@ -12,6 +12,7 @@ import rope.core.Rope;
 
 int x = 50;
 int y = 50;
+boolean is = false;
 Rope r = new Rope();
 void setup() {
   size(400,200);
@@ -25,18 +26,14 @@ void draw() {
   // and can be change in one place.
   State.pointer(mouseX,mouseY);
   State.event(mousePressed);
-
-  // slider
   slider_draw();
-
   State.reset_event();
 }
 
 R_Slider slider ;
 void slider_setup(int x, int y) {
   slider = new R_Slider(new vec2(x,y), new vec2(200,20));
-  int color_label = color(255,0,0);
-  slider.set_fill_label(color_label);
+  slider.set_fill_label(r.BLOOD);
   int lab_x = 5;
   int lab_y = 30;
   slider.set_label("label, value position and color", lab_x, lab_y);

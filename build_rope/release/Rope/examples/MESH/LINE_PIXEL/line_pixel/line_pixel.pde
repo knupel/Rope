@@ -40,7 +40,7 @@ void setup() {
 
 void draw() {
   println("FPS", (int)frameRate);
-  background(r.ELEPHANT);
+  background(r.TENEBRE);
   stroke(255);
   if(!mousePressed) {
     a.show_pixels(); // static, before use it, it's necessry to use function set_pixels(float normal_position, int ... colour_arg) 
@@ -50,14 +50,12 @@ void draw() {
     // b.show_pixels_x2();
     // c.show_pixels_x2();
   } else {
-    // a.show_pixels(density_a, r.MAGENTA, r.CYAN); // dynamic
-    // b.show_pixels(density_b, thickness_b, r.RED); // dynamic
-    // c.show_pixels(density_c, thickness_c, r.MAGENTA, r.YELLOW); // dynamic
-    a.set_palette(r.MAGENTA, r.CYAN);
+    a.palette(r.MAGENTA);
     a.show_pixels_x2(density_a); // dynamic
-    b.set_palette(r.RED);
+    b.palette(r.CYAN);
     b.show_pixels_x2(density_b, thickness_b); // dynamic
-    c.set_palette(r.MAGENTA, r.YELLOW);
+    c.palette(r.YELLOW);
+    // c.palette(r.MAGENTA, r.YELLOW);
     c.show_pixels_x2(density_c, thickness_c); // dynamic
   }
 }
@@ -80,12 +78,12 @@ void set_lines() {
 
 
   a.set(width/2,height/2,random(width),random(height));
-  a.set_palette(r.MAGENTA, r.CYAN);
+  a.palette(r.MAGENTA);
   a.set_pixels(density_a, 1.0);
   // pixel thickness
   
   b.set(width/2,height/2,random(width),random(height));
-  b.set_palette(r.RED);
+  b.palette(r.CYAN);
   b.set_pixels(density_b, thickness_b);
   // pixel variation on thickness and density
 
@@ -94,9 +92,8 @@ void set_lines() {
   c.mode_abscissa(r.SIDE, 3);
   c.mode_ordinate(r.CENTER, 1);
   c.set(width/2,height/2,random(width),random(height));
-  c.set_palette(r.MAGENTA, r.YELLOW);
+  c.palette(r.YELLOW);
   c.set_pixels(density_c, thickness_c *4);
-  c.growth(10, 3);
 }
 
 

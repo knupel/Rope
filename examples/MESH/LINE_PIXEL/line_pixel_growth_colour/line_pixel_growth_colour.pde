@@ -1,8 +1,8 @@
 /**
  * 
  * color example
- * 2023-2023
- * v 0.1.1
+ * 2023-2026
+ * v 0.1.3
  * 
 */
 
@@ -25,43 +25,67 @@ void setup() {
 
 }
 
-void draw() {}
+void draw() {
+  background(r.TENEBRE);
+  show();
+}
 
 void keyPressed() {
-  background(r.TENEBRE);
   if(key == 'n') {
     show();
   }
 }
 
 void show() {
-    a = new R_Line2D(this);
+  a = new R_Line2D(this);
   b = new R_Line2D(this);
   int ax = width/4;
   int bx = width - width/4;
   int ay = height/3;
   int by = height - height/3;
   a.set(ax, ay, bx, ay);
-  int type = r.CHAOS;
+
+
+
   float density = 1.0f;
   int len = 50;
   int step = 2;
+
+
   boolean use_gradient = true;
+  if(mousePressed) {
+    a.use_gradient_is(false);
+    b.use_gradient_is(false);
+  } else {
+    a.use_gradient_is(true);
+    b.use_gradient_is(true);
+  }
+
+  // Growth part
+  int type = r.CHAOS;
   boolean use_field = true;
   // if you use gradient the color palette work by pair
-  // the first is the line and the second is the top of the growth.
-  a.growth_option(use_field, type, use_gradient);
-  a.set_palette(r.MAGENTA, r.CYAN);
+  // the first is the begin of the line and the second is the end of the line.
+  a.growth_option(use_field, type);
+  a.palette(r.MAGENTA, r.CYAN);
   a.set_pixels(density);
   a.growth(len,step, 0, PI);
   a.show_pixels();
 
   b.set(ax, by, bx, by);
-  use_field = true;
-  b.growth_option(use_field, type, use_gradient);
-  b.set_palette(r.MAGENTA, r.CYAN, r.MAGENTA, r.YELLOW);
+  use_gradient = true;
+  use_field = false;
+  type = r.NORMAL;
+  b.growth_option(use_field, type);
+
+  b.palette(r.MAGENTA, r.CYAN, r.MAGENTA, r.YELLOW);
   b.set_pixels(density);
   b.growth(len,step, 0, -PI/4, PI/4);
   b.show_pixels();
-
 }
+
+
+// type list
+// int type = r.NORMAL;
+// int type = r.CHAOS;
+// int type = r.MAD;

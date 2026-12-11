@@ -7,7 +7,7 @@
  *  |_| \_\  \___/  |_ |   |______/
  * 
  * R_Line2D class
- * v 1.1.1
+ * v 1.2.0
  * 2019-2026
  * @author Knupel / Stanislas Marçais
  * @see https://github.com/knupel/Rope
@@ -24,11 +24,13 @@ import rope.mesh.R_Shape;
 import rope.pixo.R_Pix;
 import rope.pixo.R_Pixies;
 import rope.utils.R_Pair;
-import rope.vector.bvec2;
 import rope.vector.ivec6;
 import rope.vector.vec;
 import rope.vector.vec2;
 import rope.vector.vec3;
+
+
+
 
 
 
@@ -63,7 +65,7 @@ public class R_Line2D extends R_Graphic {
   protected R_Pixies pixies;
   protected R_Pixies pixies_growth;
   private int growth_type = NORMAL;
-  private bvec2 use_gradient_is;
+  private boolean use_gradient_is;
   private ivec6 id = new ivec6(Integer.MIN_VALUE);
   private R_Colour palette;
   
@@ -131,7 +133,6 @@ public class R_Line2D extends R_Graphic {
     this.b = new vec3();
     this.ref_a = new vec3();
     this.ref_b = new vec3();
-    this.use_gradient_is = new bvec2(false);
     this.palette = new R_Colour(this.pa, BLACK);
     this.keys = new ArrayList<Float>();
     this.add_keys(0f);
@@ -1697,6 +1698,14 @@ public class R_Line2D extends R_Graphic {
   }
 
 
+  /**
+   * 
+   * @param is boolean to define if use gradient between the color define by the palette function.
+   */
+  public void use_gradient_is(boolean is) {
+    this.use_gradient_is = is;
+  }
+
 
   /**
    * 
@@ -1734,7 +1743,7 @@ public class R_Line2D extends R_Graphic {
       int len = colours.length;
       int which = 0;
       if(len > 0) {
-        if(use_gradient_is.y() && len > 1) {
+        if(use_gradient_is && len > 1) {
           which = floor(random(len));
           if(which%2 != 0) {
             which--;
@@ -1777,28 +1786,22 @@ public class R_Line2D extends R_Graphic {
     this.palette.add(colours);
   }
 
-  @Deprecated public void set_palette(int... colours) {
-    this.palette(colours);
-  }
-
 
   ////////////////////
   // GROWTH
   /////////////////////
 
+  @Deprecated public void growth_option(boolean field_is, int type, boolean use_gradient) {
+    this.field_is = field_is;
+    this.growth_type = type;
+    this.use_gradient_is = use_gradient;
+  }
+
   /**
    * The direction is based on start_fov angle
    * @param field_is to distribute the pixels only in the fov field
    * @param type of pixel growth distribution
-   * @param use_gradient to create a gradient from the fist color to second... il there more color in the palette the color is used like a pair colors successively
    */
-  public void growth_option(boolean field_is, int type, boolean use_gradient) {
-    this.field_is = field_is;
-    this.growth_type = type;
-    this.use_gradient_is.y(use_gradient);
-  }
-
-
   public void growth_option(boolean field_is, int type) {
     this.field_is = field_is;
     this.growth_type = type;
@@ -1972,32 +1975,34 @@ public class R_Line2D extends R_Graphic {
     return field;
   }
 
-
+  private int [] gradient_impl(R_Pix p, int level) {
+    int first = p.fill();
+    int first_id = p.id();
+    int second = p.fill();
+    int [] arr = palette.get("palette");
+    if(arr.length > 1) {
+      for(int i = 0 ; i < arr.length ; i++) {
+        if(first_id == i) {
+          int next = i+1;
+          if(next >= arr.length) {
+            next = 0;
+          }
+          second = palette.get("palette", next);
+          break;
+        }
+      } 
+    }
+    return palette.gradient(first, second, level);
+  }
 
   private void growth_impl(R_Pix p, R_Shape field, int level, int step, float half_fov, float dir, float abs_pos) {
     int [] col = new int[level];
-    if(!use_gradient_is.y()) {
+    if(!use_gradient_is) {
       for(int i = 0 ; i < level ; i++) {
         col[i] = p.fill();
       }
     } else {
-      int first = p.fill();
-      int first_id = p.id();
-      int second = p.fill();
-      int [] arr = palette.get("palette");
-      if(arr.length > 1) {
-        for(int i = 0 ; i < arr.length ; i++) {
-          if(first_id == i) {
-            int next = i+1;
-            if(next >= arr.length) {
-              next = 0;
-            }
-            second = palette.get("palette", next);
-            break;
-          }
-        } 
-      }
-      col = palette.gradient(first, second, level);
+      col = gradient_impl(p, level);
     }
     
     R_Pix [] buf_growth = new R_Pix[level];
