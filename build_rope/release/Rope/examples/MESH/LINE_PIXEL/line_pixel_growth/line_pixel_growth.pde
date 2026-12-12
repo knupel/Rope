@@ -54,7 +54,6 @@ void update_lines() {
 	float ang_step = TAU / line.length;
 	for(R_Line2D l : line) {
 		count++;
-		// l.pixel_density_is(true);
 		// l.set_pixels(density, thickness);
 		int level = (int)random(10,100);
 		// int step = ceil(random(1,3));

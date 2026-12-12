@@ -65,6 +65,12 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1500,6 +1506,21 @@ public class R_Line2D extends R_Graphic {
   private int type_ordinate = NORMAL;
   private int level_abscissa = 1;
   private int level_ordinate = 1;
+
+
+  /**
+   * 
+   * @param is boolean to define if use gradient between the color define by the palette function.
+   */
+  public void use_gradient_is(boolean is) {
+    this.use_gradient_is = is;
+  }
+
+  public boolean use_gradient_is() {
+    return this.use_gradient_is;
+  }
+
+
   /**
    * 
    * @param type value to set the random on abscissa NORMAL, START, END, CENTER and SIDE is available
@@ -1716,15 +1737,6 @@ public class R_Line2D extends R_Graphic {
 
   /**
    * 
-   * @param is boolean to define if use gradient between the color define by the palette function.
-   */
-  public void use_gradient_is(boolean is) {
-    this.use_gradient_is = is;
-  }
-
-
-  /**
-   * 
    * @param density the ratio abscissa of pixels along the line from 0 to 1
    * @param thickness is the strokeWeight / ordinate of your line in pixel point
    * @param palette list of int color to create the pixel line
@@ -1759,47 +1771,18 @@ public class R_Line2D extends R_Graphic {
       int len = colours.length;
       int which = 0;
       if(len > 0) {
-        if(use_gradient_is && len > 1) {
+        if(len > 1) {
           which = floor(random(len));
-          //
-          //
-          //
-          //
-          //
-          //
-          //
-          //
-          // this.growth mut be true, but is return false ??????
-          print_err("this.growth", this.growth_is);
-          if(this.growth_is) {
+          if(this.growth_is && this.use_gradient_is) {
               if(which%2 != 0) {
                 which--;
               }
           }
-          // this.growth mut be true, but is return false ??????
-          //
-          //
-          //
-          //
-          //
-          //
-          //
-          // 
-
-
-
-          // if(which%2 != 0) {
-          //   which--;
-          // }
-          // print_err("colour len", colours.length, which);
-        } else {
-
-        }
+        } 
         c = colours[which];
       }
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
       pair.b(new vec2(c, which));
-      // pair.b(c);
     }
     return pair;
   }
@@ -1886,6 +1869,10 @@ public class R_Line2D extends R_Graphic {
    */
   public void growth_is(boolean is) {
     this.growth_is = is;
+  }
+
+  public boolean growth_is() {
+    return this.growth_is;
   }
 
   public int get_growth_type() {

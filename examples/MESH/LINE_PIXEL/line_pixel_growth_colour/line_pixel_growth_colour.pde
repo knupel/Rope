@@ -22,16 +22,11 @@ void setup() {
   strokeWeight(2);
   noFill();
   show();
-
 }
 
-void draw() {
-  // background(r.TENEBRE);
-  // show();
-}
+void draw(){}
 
 void keyPressed() {
-  // 
   if(key == 'n') {
     background(r.TENEBRE);
     show();
@@ -47,26 +42,20 @@ void show() {
   int by = height - height/3;
   a.set(ax, ay, bx, ay);
 
-
-
   float density = 1.0f;
   int len = 50;
   int step = 2;
 
-
   boolean use_gradient_is = true;
-  boolean use_growth_is = false;
   a.use_gradient_is(use_gradient_is);
   b.use_gradient_is(use_gradient_is);
-  a.growth_is(use_growth_is);
-  b.growth_is(use_growth_is);
-  text("gradient " + use_gradient_is, 20, 20);
-  text("growth " + use_growth_is, 20, 40);
-
-
 
   // Growth part
   int type = r.CHAOS;
+  // type list
+  // int type = r.NORMAL;
+  // int type = r.CHAOS;
+  // int type = r.MAD;
   boolean use_field = true;
   // if you use gradient the color palette work by pair
   // the first is the begin of the line and the second is the end of the line.
@@ -90,7 +79,3 @@ void show() {
 }
 
 
-// type list
-// int type = r.NORMAL;
-// int type = r.CHAOS;
-// int type = r.MAD;
