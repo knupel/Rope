@@ -7,7 +7,7 @@
  *  |_| \_\  \___/  |_ |   |______/
  * 
  * R_Line2D class
- * v 1.2.0
+ * v 1.3.0
  * 2019-2026
  * @author Knupel / Stanislas Marçais
  * @see https://github.com/knupel/Rope
@@ -54,6 +54,17 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -61,6 +72,7 @@ public class R_Line2D extends R_Graphic {
   protected vec3 ref_b;
   private boolean mute_is = false;
   private boolean field_is = false;
+  private boolean growth_is = false;
   protected ArrayList<Float> keys;
   protected R_Pixies pixies;
   protected R_Pixies pixies_growth;
@@ -129,6 +141,10 @@ public class R_Line2D extends R_Graphic {
   }
 
   private void init() {
+    pixel_density_is(true);
+    if(this.pa.pixelDensity == 1) {
+      pixel_density_is(false);
+    }
     this.a = new vec3();
     this.b = new vec3();
     this.ref_a = new vec3();
@@ -1745,9 +1761,39 @@ public class R_Line2D extends R_Graphic {
       if(len > 0) {
         if(use_gradient_is && len > 1) {
           which = floor(random(len));
-          if(which%2 != 0) {
-            which--;
+          //
+          //
+          //
+          //
+          //
+          //
+          //
+          //
+          // this.growth mut be true, but is return false ??????
+          print_err("this.growth", this.growth_is);
+          if(this.growth_is) {
+              if(which%2 != 0) {
+                which--;
+              }
           }
+          // this.growth mut be true, but is return false ??????
+          //
+          //
+          //
+          //
+          //
+          //
+          //
+          // 
+
+
+
+          // if(which%2 != 0) {
+          //   which--;
+          // }
+          // print_err("colour len", colours.length, which);
+        } else {
+
         }
         c = colours[which];
       }
@@ -1787,6 +1833,33 @@ public class R_Line2D extends R_Graphic {
   }
 
 
+  private int [] gradient_impl(R_Pix p, int level) {
+    int first = p.fill();
+    int first_id = p.id();
+    int second = p.fill();
+    int [] arr = palette.get("palette");
+    if(arr.length > 1) {
+      for(int i = 0 ; i < arr.length ; i++) {
+        if(first_id == i) {
+          int next = i+1;
+          if(next >= arr.length) {
+            next = 0;
+          }
+          second = palette.get("palette", next);
+          break;
+        }
+      } 
+    }
+    return palette.gradient(first, second, level);
+  }
+
+
+
+
+
+
+
+
   ////////////////////
   // GROWTH
   /////////////////////
@@ -1807,6 +1880,14 @@ public class R_Line2D extends R_Graphic {
     this.growth_type = type;
   }
 
+  /**
+   * 
+   * @param is boolean to use or not the growth system
+   */
+  public void growth_is(boolean is) {
+    this.growth_is = is;
+  }
+
   public int get_growth_type() {
     return this.growth_type;
   }
@@ -1823,10 +1904,11 @@ public class R_Line2D extends R_Graphic {
    * @param fov from 0 to 2PI / TAU
    */
   public void growth(int level, int step, float direction, float fov) {
+    this.growth_is = true;
     if(level < 1) {
       return;
     }
-
+    
     float start_angle = 0;
     float buf_fov = TAU;
     float half_fov = PI;
@@ -1852,9 +1934,7 @@ public class R_Line2D extends R_Graphic {
     if(field_is) {
       field = get_field(direction, -half_fov, half_fov, level*step);
     }
-    // } else {
-    //   get_field(direction, -half_fov, half_fov, level*step);
-    // }
+
     for(R_Pix p : pixies.get()) {
       float abs_x = p.z();
       if(this.growth_type == CHAOS) {
@@ -1975,25 +2055,6 @@ public class R_Line2D extends R_Graphic {
     return field;
   }
 
-  private int [] gradient_impl(R_Pix p, int level) {
-    int first = p.fill();
-    int first_id = p.id();
-    int second = p.fill();
-    int [] arr = palette.get("palette");
-    if(arr.length > 1) {
-      for(int i = 0 ; i < arr.length ; i++) {
-        if(first_id == i) {
-          int next = i+1;
-          if(next >= arr.length) {
-            next = 0;
-          }
-          second = palette.get("palette", next);
-          break;
-        }
-      } 
-    }
-    return palette.gradient(first, second, level);
-  }
 
   private void growth_impl(R_Pix p, R_Shape field, int level, int step, float half_fov, float dir, float abs_pos) {
     int [] col = new int[level];
@@ -2091,6 +2152,23 @@ public class R_Line2D extends R_Graphic {
     set_pixel_impl(new_pix, new vec3(coord.x(),coord.y(), abs_pos), new vec2(col, ref_pix.id()));
     pixies_growth.add(new_pix);
   }
+  ////////////////////
+  // END GROWTH PIXEL
+  /////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

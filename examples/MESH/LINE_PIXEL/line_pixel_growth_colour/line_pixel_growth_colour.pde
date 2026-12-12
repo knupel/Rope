@@ -26,12 +26,14 @@ void setup() {
 }
 
 void draw() {
-  background(r.TENEBRE);
-  show();
+  // background(r.TENEBRE);
+  // show();
 }
 
 void keyPressed() {
+  // 
   if(key == 'n') {
+    background(r.TENEBRE);
     show();
   }
 }
@@ -52,14 +54,16 @@ void show() {
   int step = 2;
 
 
-  boolean use_gradient = true;
-  if(mousePressed) {
-    a.use_gradient_is(false);
-    b.use_gradient_is(false);
-  } else {
-    a.use_gradient_is(true);
-    b.use_gradient_is(true);
-  }
+  boolean use_gradient_is = true;
+  boolean use_growth_is = false;
+  a.use_gradient_is(use_gradient_is);
+  b.use_gradient_is(use_gradient_is);
+  a.growth_is(use_growth_is);
+  b.growth_is(use_growth_is);
+  text("gradient " + use_gradient_is, 20, 20);
+  text("growth " + use_growth_is, 20, 40);
+
+
 
   // Growth part
   int type = r.CHAOS;
@@ -67,18 +71,19 @@ void show() {
   // if you use gradient the color palette work by pair
   // the first is the begin of the line and the second is the end of the line.
   a.growth_option(use_field, type);
+
   a.palette(r.MAGENTA, r.CYAN);
   a.set_pixels(density);
   a.growth(len,step, 0, PI);
   a.show_pixels();
 
   b.set(ax, by, bx, by);
-  use_gradient = true;
   use_field = false;
   type = r.NORMAL;
   b.growth_option(use_field, type);
+  
 
-  b.palette(r.MAGENTA, r.CYAN, r.MAGENTA, r.YELLOW);
+  b.palette(r.MAGENTA, r.CYAN, r.YELLOW);
   b.set_pixels(density);
   b.growth(len,step, 0, -PI/4, PI/4);
   b.show_pixels();

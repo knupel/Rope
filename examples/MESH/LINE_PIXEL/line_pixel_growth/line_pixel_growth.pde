@@ -18,9 +18,9 @@ R_Line2D [] line = new R_Line2D[num];
 
 void setup() {
 	size(400,800);
-	background(r.MOON);
+	background(r.SANG);
 	stroke(r.SANG);
-	strokeWeight(3);
+	strokeWeight(1);
 	init_lines(true, false);
 	update_lines();
 	show_lines();
@@ -30,7 +30,7 @@ void draw() {}
 
 float  dir = 0;
 void mousePressed() {
-	background(r.MOON);
+	background(r.SANG);
 	println(">>>>>>> NEW SORT >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 	if(keyPressed) {
 		init_lines(false, true);
@@ -54,7 +54,7 @@ void update_lines() {
 	float ang_step = TAU / line.length;
 	for(R_Line2D l : line) {
 		count++;
-		l.set_pixels(density, thickness);
+		// l.set_pixels(density, thickness);
 		int level = (int)random(10,100);
 		// int step = ceil(random(1,3));
 		int step = 1;
