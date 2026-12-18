@@ -12,8 +12,15 @@
 > remove deprecated function `set_palette()`
 > add function `void use_gradient_is(boolean is)`
 
+> R_Pixo
 > add contructor to class `R_Pixo` to equalize with class `R_Pix`
 
+> R_Pixies
+> add function `sort(char target)` to sort the pixel by the position argument.
+
+
+> R_Rope
+> add function sor `sort_fusion(ArrayList<vec3> list_values, char target)` need to be improve and extend in the 
 
 
 

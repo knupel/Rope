@@ -6,9 +6,7 @@
  *  | |  \  \ \   / |  |/  |  |____
  *  |_| \_\  \___/  |_ |   |______/
  * 
- * collection of function can be use with out Processing.
- * 
- * 
+ * collection of function can be used 
  * WITHOUT PROCESSING ONLY JAVA
  * 
  * 
@@ -942,41 +940,50 @@ public class Rope implements R_Constants, R_Constants_Colour {
 
 
 		public <T> T [] reverse_copy(T [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public boolean [] reverse_copy(boolean [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public byte [] reverse_copy(byte [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public char [] reverse_copy(char [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public int [] reverse_copy(int [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public long [] reverse_copy(long [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public float [] reverse_copy(float [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public double [] reverse_copy(double [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
 	public String [] reverse_copy(String [] arr) {
-		return Ru.reverse(arr);
+		return Ru.reverse_copy(arr);
 	}
 
+
+
+	/////////////////////
+	// SORT ARRAY LIST
+	// must be augmented in the futur if necessary for vec2, vec4, ivec2, ivec3, ivec4, float, int, long and double
+	////////////////////
+	public void sort_fusion(ArrayList<vec3> list_values, char target) {
+		Ru.sort_fusion(list_values, target);
+	}
 
 
 

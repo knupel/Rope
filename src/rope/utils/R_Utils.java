@@ -1,15 +1,8 @@
 package rope.utils;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-
-/**
- * Rope Static Utils
- * v 0.4.0
- * 2019-2023
- */
-
 import java.util.Random;
-
 import rope.vector.ivec2;
 import rope.vector.ivec3;
 import rope.vector.ivec4;
@@ -17,6 +10,14 @@ import rope.vector.vec;
 import rope.vector.vec2;
 import rope.vector.vec3;
 import rope.vector.vec4;
+
+/**
+ * Rope Static Utils
+ * v 0.5.0
+ * 2019-2026
+ */
+
+
 
 public class R_Utils {
 	public static class Ru {
@@ -724,6 +725,71 @@ public class R_Utils {
 			return arr;
 		}
 
+
+
+		//////////////////////
+		// SORT ARRAY LIST
+		// must be augmented in the futur if necessary for vec2, vec4, ivec2, ivec3, ivec4, float, int, long and double
+		////////////////////
+		public static void sort_fusion(ArrayList<vec3> list_values, char target) {
+			vec3[] temp = new vec3[list_values.size()];
+			sort_fusion_impl(list_values, temp, 0, list_values.size() - 1, target);
+		}
+
+  	protected static void sort_fusion_impl(ArrayList<vec3> list_values, vec3[] temp, int start, int end, char target) {
+			if (start >= end) {
+				return;
+			}
+
+			int mid = start + (end - start) / 2;
+			sort_fusion_impl(list_values, temp, start, mid, target);
+			sort_fusion_impl(list_values, temp, mid + 1, end, target);
+
+			int left = start;
+			int right = mid + 1;
+			int position = start;
+
+			while (left <= mid && right <= end) {
+				float a_left = 0;
+				float b_right = 0;
+				switch(target) {
+					case 'x' : { 
+						a_left = list_values.get(left).x(); 
+						b_right = list_values.get(right).x();
+					}
+					case 'y' : { 
+						a_left = list_values.get(left).y(); 
+						b_right = list_values.get(right).y();
+					}
+					case 'z' : { 
+						a_left = list_values.get(left).z(); 
+						b_right = list_values.get(right).z();
+					}
+					default : { 
+						a_left = list_values.get(left).x(); 
+						b_right = list_values.get(right).x();
+					}
+				}
+
+				if (a_left <= b_right) {
+					temp[position++] = list_values.get(left++);
+				} else {
+					temp[position++] = list_values.get(right++);
+				}
+			}
+
+			while (left <= mid) {
+				temp[position++] = list_values.get(left++);
+			}
+
+			while (right <= end) {
+				temp[position++] = list_values.get(right++);
+			}
+
+			for (int i = start; i <= end; i++) {
+				list_values.set(i, temp[i]);
+			}
+		}
 
 
 

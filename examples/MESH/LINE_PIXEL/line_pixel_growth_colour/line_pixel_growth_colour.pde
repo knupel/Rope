@@ -72,7 +72,8 @@ void show() {
   b.growth_option(use_field, type);
   
 
-  b.palette(r.MAGENTA, r.CYAN, r.YELLOW);
+  // b.palette(r.MAGENTA, r.YELLOW);
+  b.palette(r.MAGENTA, r.CYAN, r.YELLOW); // with gradient is not possible to use more than 2 colors
   b.set_pixels(density);
   b.growth(len,step, 0, -PI/4, PI/4);
   b.show_pixels();

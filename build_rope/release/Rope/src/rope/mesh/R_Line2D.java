@@ -71,6 +71,29 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1104,7 +1127,7 @@ public class R_Line2D extends R_Graphic {
 
   
   /**
-   * algorithm meed_is based from
+   * algorithm meet_is based from
    * https://www.javathinking.com/blog/check-is-a-point-x-y-is-between-two-points-drawn-on-a-straight-line/
    * 
    * @param pos is position of the point must test
@@ -1258,6 +1281,7 @@ public class R_Line2D extends R_Graphic {
     // with pixel density
     if(pixel_density_is()) {
       loadPixels();
+      // Il faut remettre dans l'ordre ici ou ailleurs
       for(int index = 0 ; index < list.size(); index++) {
         int x = (int)(list.get(index).x() *pa.displayDensity());
         int y = (int)(list.get(index).y() *pa.displayDensity());
@@ -1714,8 +1738,7 @@ public class R_Line2D extends R_Graphic {
       return null;
     }
     float ordinate = map(buf_ordinate, 0,1, -range_ordinate, range_ordinate);
-    return new vec2(abscissa, ordinate);
-    
+    return new vec2(abscissa, ordinate);  
   }
 
   /**
@@ -1752,18 +1775,38 @@ public class R_Line2D extends R_Graphic {
     } else {
       pixies.clear();
     }
+    // check if it's growth or classic system
+    int [] colors = palette.get();
+    if(!this.growth_is && this.use_gradient_is) {
+      colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel);
+    }
+
     for(int i = 0 ; i < num_pixel ; i++) {
-      R_Pair<vec3, vec2> pair = pixel_impl(range_ordinate, palette.get());
+      R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
       if(pair != null) {
         set_pixel(pair.a(), pair.b());
       }
     }
+    // sort pixels in the normal position to apply the color in the good position to display correctly the gradient.
+    if(this.use_gradient_is && colors.length == pixies.size()) {
+      pixies.sort('z');
+      for(int i = 0 ; i < colors.length ; i++) {
+        pixies.get(i).fill(colors[i]);
+
+      }
+
+    }
   }
 
   private R_Pair<vec3, vec2> pixel_impl(float range_ordinate, int... colours) {
+    return pixel_impl(0, range_ordinate, colours);
+  }
+
+  private R_Pair<vec3, vec2> pixel_impl(int index, float range_ordinate, int... colours) {
     R_Pair<vec3, vec2> pair = null;
     // abs.x() is the position on the line
     vec2 abs = absolute_pos(range_ordinate);
+    // print_err("pixel position", range_ordinate, abs);
     if(abs != null) {
       pair = new R_Pair<vec3, vec2>();
       vec2 pos = this.get_point(abs.x(), abs.y());
@@ -1771,17 +1814,19 @@ public class R_Line2D extends R_Graphic {
       int len = colours.length;
       int which = 0;
       if(len > 0) {
-        if(len > 1) {
+        if(!this.use_gradient_is && len > 1 ) {
           which = floor(random(len));
-          if(this.growth_is && this.use_gradient_is) {
-              if(which%2 != 0) {
-                which--;
-              }
-          }
         } 
         c = colours[which];
       }
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
+      if(use_gradient_is && !growth_is) {
+        c = colours[index];
+        // print_err("valeur", use_gradient_is, growth_is, "index ", index, " couleur ",c, "pixies.size()", pixies.size());
+        if(pixies.size() < index) {
+          pixies.get(index).fill(c);
+        }  
+      }
       pair.b(new vec2(c, which));
     }
     return pair;
@@ -1803,6 +1848,7 @@ public class R_Line2D extends R_Graphic {
     p.z(pos.z());
     p.fill((int)info.x());
     p.id((int)info.y());
+    // print_err("set_pixel_impl(R_Pix p, vec3 pos, vec2 info)", pos, info);
   }
 
 
@@ -1843,6 +1889,15 @@ public class R_Line2D extends R_Graphic {
 
 
 
+
+
+
+
+
+
+
+
+
   ////////////////////
   // GROWTH
   /////////////////////
@@ -1851,6 +1906,7 @@ public class R_Line2D extends R_Graphic {
     this.field_is = field_is;
     this.growth_type = type;
     this.use_gradient_is = use_gradient;
+    
   }
 
   /**
@@ -1861,6 +1917,7 @@ public class R_Line2D extends R_Graphic {
   public void growth_option(boolean field_is, int type) {
     this.field_is = field_is;
     this.growth_type = type;
+    this.growth_is = true;
   }
 
   /**
@@ -1891,7 +1948,6 @@ public class R_Line2D extends R_Graphic {
    * @param fov from 0 to 2PI / TAU
    */
   public void growth(int level, int step, float direction, float fov) {
-    this.growth_is = true;
     if(level < 1) {
       return;
     }
@@ -2142,19 +2198,6 @@ public class R_Line2D extends R_Graphic {
   ////////////////////
   // END GROWTH PIXEL
   /////////////////////
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -23,14 +23,18 @@ void setup() {
     // background(r.TENEBRE);
     a = new R_Line2D(this);
     b = new R_Line2D(this);
-    init(a);
-    init(b);
+    show();
     
 }
 
 void draw() { }
 
 void mousePressed() {
+    show();
+
+}
+
+void show() {
     init(a);
     init(b);
     background(r.WHITE);
@@ -49,9 +53,10 @@ void init(R_Line2D line) {
     line.set(x1,y1,x2,y2);
     int pix_height = 1;
     int pix_density_width = 5;
-    line.set_pixels(pix_density_width,pix_height);
     line.palette(r.MAGENTA, r.CYAN);
-    line.use_gradient_is(true);
+    line.use_gradient_is(true); // Only work with 2 colors
+    line.set_pixels(pix_density_width,pix_height);
+
 
 
 }
