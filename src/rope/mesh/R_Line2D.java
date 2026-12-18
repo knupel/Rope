@@ -35,65 +35,6 @@ import rope.vector.vec3;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1790,11 +1731,12 @@ public class R_Line2D extends R_Graphic {
     // sort pixels in the normal position to apply the color in the good position to display correctly the gradient.
     if(this.use_gradient_is && colors.length == pixies.size()) {
       pixies.sort('z');
+      if(a.x() > b.x()) {
+        reverse(colors);
+      }
       for(int i = 0 ; i < colors.length ; i++) {
         pixies.get(i).fill(colors[i]);
-
       }
-
     }
   }
 
@@ -1806,7 +1748,6 @@ public class R_Line2D extends R_Graphic {
     R_Pair<vec3, vec2> pair = null;
     // abs.x() is the position on the line
     vec2 abs = absolute_pos(range_ordinate);
-    // print_err("pixel position", range_ordinate, abs);
     if(abs != null) {
       pair = new R_Pair<vec3, vec2>();
       vec2 pos = this.get_point(abs.x(), abs.y());
@@ -1848,7 +1789,6 @@ public class R_Line2D extends R_Graphic {
     p.z(pos.z());
     p.fill((int)info.x());
     p.id((int)info.y());
-    // print_err("set_pixel_impl(R_Pix p, vec3 pos, vec2 info)", pos, info);
   }
 
 
