@@ -22,6 +22,9 @@
 > R_Rope
 > add function sor `sort_fusion(ArrayList<vec3> list_values, char target)` need to be improve and extend in the 
 
+> R_Colour
+> add function to catch parametter color from int without element from this class, just like a utils `vec3 hsb(int color)` `vec4 hsba(int color)` `vec3 rgb(int color)` `vec4 rgba(int color)`
+
 
 
 

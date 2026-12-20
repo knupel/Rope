@@ -1718,6 +1718,7 @@ public class R_Line2D extends R_Graphic {
     }
     // check if it's growth or classic system
     int [] colors = palette.get();
+    print_out("len", this.dist(), "pixels", num_pixel);
     if(!this.growth_is && this.use_gradient_is) {
       colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel);
     }

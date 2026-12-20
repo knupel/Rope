@@ -6,10 +6,9 @@
  *  | |  \  \ \   / |  |/  |  |____
  *  |_| \_\  \___/  |_ |   |______/
  * 
- * Copyleft(l) 2017-2023
-* R_COLOUR LIST class
-* v 0.6.0
-* Processing 4.2
+ * Copyleft(l) 2017-2026
+* R_COLOUR class
+* v 0.6.1
 *
 * @author @knupel
 * @see https://github.com/knupel/Rope
@@ -231,7 +230,6 @@ public class R_Colour extends Rope {
 
 
 	private int create_colour_hsb(int colour_ref, int type, float rx, float ry, float rz) {
-		int c = 0;
 		float h = 0;
 		float s = 0;
 		float b = 0;
@@ -457,7 +455,13 @@ public class R_Colour extends Rope {
 		int [] arr = new int[num];
 		float step = 1.0f / num;
 		for(int i = 0 ; i < num ; i++) {
-			arr[i] = pa.lerpColor(colour_a, colour_b, step *i, RGB);
+			arr[i] = pa.lerpColor(colour_a, colour_b, step *i);
+			// print_out("index", i);
+			// print_out("hue", pa.hue(arr[i]));
+			// print_out("saturation", pa.saturation(arr[i]));
+			// print_out("brightness", pa.brightness(arr[i]));
+			// print_out("index", i, "alpha", pa.alpha(arr[i]));
+			// arr[i] = pa.lerpColor(colour_a, colour_b, step *i, RGB);
 		}
 		return arr;
 	}
@@ -884,11 +888,13 @@ public class R_Colour extends Rope {
 		return component;
 	}
 
+	////////////
+	// HSB info
+	////////////
 
-
-	
-
-
+	public vec3 hsb(int color) {
+		return new vec3(pa.hue(color), pa.saturation(color), pa.brightness(color));
+	}
 
 	public vec3 [] hsb(String name) {
 		if(get(name) == null) {
@@ -900,6 +906,15 @@ public class R_Colour extends Rope {
 			component[i] = new vec3(pa.hue(arg[i]),pa.saturation(arg[i]),pa.brightness(arg[i]));
 		}
 		return component;
+	}
+
+
+	////////////
+	// RGB info
+	////////////
+
+	public vec3 rgb(int color) {
+		return new vec3(pa.red(color), pa.green(color), pa.blue(color));
 	}
 
 	public vec3 [] rgb(String name) {
@@ -914,6 +929,14 @@ public class R_Colour extends Rope {
 		return component;
 	}
 
+	//////////////
+	// HSB A info
+	//////////////
+
+	public vec4 hsba(int color) {
+		return new vec4(pa.hue(color), pa.saturation(color), pa.brightness(color), pa.alpha(color));
+	}
+
 	public vec4 [] hsba(String name) {
 		if(get(name) == null) {
 			return null;
@@ -924,6 +947,14 @@ public class R_Colour extends Rope {
 			component[i] = new vec4(pa.hue(arg[i]), pa.saturation(arg[i]), pa.brightness(arg[i]), pa.alpha(arg[i]));
 		}
 		return component;
+	}
+
+	//////////////
+	// RGB A info
+	//////////////
+
+	public vec4 rgba(int color) {
+		return new vec4(pa.red(color), pa.green(color), pa.blue(color), pa.alpha(color));
 	}
 
 	public vec4 [] rgba(String name) {
