@@ -35,6 +35,14 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1222,11 +1230,10 @@ public class R_Line2D extends R_Graphic {
     // with pixel density
     if(pixel_density_is()) {
       loadPixels();
-      // Il faut remettre dans l'ordre ici ou ailleurs
       for(int index = 0 ; index < list.size(); index++) {
         int x = (int)(list.get(index).x() *pa.displayDensity());
         int y = (int)(list.get(index).y() *pa.displayDensity());
-        int c = list.get(index).fill();
+        int c = list.get(index).fill();    
         plot(x,y,c);
       }
       updatePixels();
@@ -1254,8 +1261,8 @@ public class R_Line2D extends R_Graphic {
     if(pixel_density_is()) {
       loadPixels();
       for(int index = 0 ; index < list.size(); index++) {
-      int x = (int)(list.get(index).x() * pa.displayDensity());
-      int y = (int)(list.get(index).y() * pa.displayDensity());
+        int x = (int)(list.get(index).x() * pa.displayDensity());
+        int y = (int)(list.get(index).y() * pa.displayDensity());
         int c = list.get(index).fill();
         plot_x2(x,y,c);
       }
@@ -1684,18 +1691,20 @@ public class R_Line2D extends R_Graphic {
 
   /**
   * @param density the ratio abscissa of pixels along the line from 0 to 1 usualy
+  * @return array colors
    */
-  public void set_pixels(float density) {
-    set_pixels(density, 0.0f, this.palette);
+  public int []  set_pixels(float density) {
+    return set_pixels(density, 0.0f, this.palette);
   }
 
-    /**
+  /**
    * 
    * @param density the ratio abscissa of pixels along the line from 0 to 1
    * @param thickness is the strokeWeight / ordinate of your line in pixel point
+   * @return array colors
    */
-  public void set_pixels(float density, float thickness) {
-    set_pixels(density, thickness, this.palette);
+  public int [] set_pixels(float density, float thickness) {
+    return set_pixels(density, thickness, this.palette);
   }
 
 
@@ -1704,8 +1713,9 @@ public class R_Line2D extends R_Graphic {
    * @param density the ratio abscissa of pixels along the line from 0 to 1
    * @param thickness is the strokeWeight / ordinate of your line in pixel point
    * @param palette list of int color to create the pixel line
+   * @return array colors
    */
-  public void set_pixels(float density, float thickness, R_Colour palette) {
+  public int [] set_pixels(float density, float thickness, R_Colour palette) {
     int num_pixel = (int)(dist() * density);
     if(thickness <= 0) {
       thickness = 0.1f;
@@ -1718,9 +1728,8 @@ public class R_Line2D extends R_Graphic {
     }
     // check if it's growth or classic system
     int [] colors = palette.get();
-    print_out("len", this.dist(), "pixels", num_pixel);
     if(!this.growth_is && this.use_gradient_is) {
-      colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel);
+      colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel, RGB);
     }
 
     for(int i = 0 ; i < num_pixel ; i++) {
@@ -1739,6 +1748,7 @@ public class R_Line2D extends R_Graphic {
         pixies.get(i).fill(colors[i]);
       }
     }
+    return colors;
   }
 
   private R_Pair<vec3, vec2> pixel_impl(float range_ordinate, int... colours) {
@@ -1764,7 +1774,6 @@ public class R_Line2D extends R_Graphic {
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
       if(use_gradient_is && !growth_is) {
         c = colours[index];
-        // print_err("valeur", use_gradient_is, growth_is, "index ", index, " couleur ",c, "pixies.size()", pixies.size());
         if(pixies.size() < index) {
           pixies.get(index).fill(c);
         }  
@@ -1802,6 +1811,14 @@ public class R_Line2D extends R_Graphic {
     this.palette.add(colours);
   }
 
+  /**
+   * 
+   * @return integer list of palette colors
+   */
+  public int [] palette() {
+    return this.palette.get("palette");
+  }
+
 
   private int [] gradient_impl(R_Pix p, int level) {
     int first = p.fill();
@@ -1820,7 +1837,7 @@ public class R_Line2D extends R_Graphic {
         }
       } 
     }
-    return palette.gradient(first, second, level);
+    return palette.gradient(first, second, level, RGB);
   }
 
 

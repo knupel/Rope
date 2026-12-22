@@ -11,6 +11,8 @@
 > variable `bvec2 use_gradient_is` become `boolean use_gradient_is`
 > remove deprecated function `set_palette()`
 > add function `void use_gradient_is(boolean is)`
+> change function `void set_pixels()` to `int [] set_pixels`
+> add function `int [] palette()` return the main colors palette of the the line
 
 > R_Pixo
 > add contructor to class `R_Pixo` to equalize with class `R_Pix`

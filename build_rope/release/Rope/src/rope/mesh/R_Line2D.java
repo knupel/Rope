@@ -35,6 +35,13 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1210,6 +1217,7 @@ public class R_Line2D extends R_Graphic {
   }
 
   public void show_pixels() {
+    print_out("show_pixels() pixel density", pa.pixelDensity);
     if(pixies != null) {
       show_pixels_impl(pixies);
     }
@@ -1223,10 +1231,14 @@ public class R_Line2D extends R_Graphic {
     if(pixel_density_is()) {
       loadPixels();
       // Il faut remettre dans l'ordre ici ou ailleurs
+      // print_out("show_pixels_impl(R_Pixies list)", list.get(0).fill(), list.get(list.size() -1).fill());
+      print_out("START : show_pixels_impl(R_Pixies list)", pixel_density_is(), list.get(0).fill());
+      print_out("END :show_pixels_impl(R_Pixies list)", pixel_density_is(), list.get(list.size() -1).fill());
       for(int index = 0 ; index < list.size(); index++) {
         int x = (int)(list.get(index).x() *pa.displayDensity());
         int y = (int)(list.get(index).y() *pa.displayDensity());
         int c = list.get(index).fill();
+        
         plot(x,y,c);
       }
       updatePixels();
@@ -1234,6 +1246,8 @@ public class R_Line2D extends R_Graphic {
     }
     // without pixel density
     loadPixels();
+    print_out("START : show_pixels_impl(R_Pixies list)", pixel_density_is(), list.get(0).fill());
+    print_out("END :show_pixels_impl(R_Pixies list)", pixel_density_is(), list.get(list.size() -1).fill());
     for(int index = 0 ; index < list.size(); index++) {
       int entry = list.get(index).get_entry();
       int c = list.get(index).fill();
@@ -1254,8 +1268,8 @@ public class R_Line2D extends R_Graphic {
     if(pixel_density_is()) {
       loadPixels();
       for(int index = 0 ; index < list.size(); index++) {
-      int x = (int)(list.get(index).x() * pa.displayDensity());
-      int y = (int)(list.get(index).y() * pa.displayDensity());
+        int x = (int)(list.get(index).x() * pa.displayDensity());
+        int y = (int)(list.get(index).y() * pa.displayDensity());
         int c = list.get(index).fill();
         plot_x2(x,y,c);
       }
@@ -1694,8 +1708,9 @@ public class R_Line2D extends R_Graphic {
    * @param density the ratio abscissa of pixels along the line from 0 to 1
    * @param thickness is the strokeWeight / ordinate of your line in pixel point
    */
-  public void set_pixels(float density, float thickness) {
-    set_pixels(density, thickness, this.palette);
+  public int [] set_pixels(float density, float thickness) {
+  // public void set_pixels(float density, float thickness) {
+    return set_pixels(density, thickness, this.palette);
   }
 
 
@@ -1705,7 +1720,8 @@ public class R_Line2D extends R_Graphic {
    * @param thickness is the strokeWeight / ordinate of your line in pixel point
    * @param palette list of int color to create the pixel line
    */
-  public void set_pixels(float density, float thickness, R_Colour palette) {
+  public int [] set_pixels(float density, float thickness, R_Colour palette) {
+  // public void set_pixels(float density, float thickness, R_Colour palette) {
     int num_pixel = (int)(dist() * density);
     if(thickness <= 0) {
       thickness = 0.1f;
@@ -1718,9 +1734,9 @@ public class R_Line2D extends R_Graphic {
     }
     // check if it's growth or classic system
     int [] colors = palette.get();
-    print_out("len", this.dist(), "pixels", num_pixel);
     if(!this.growth_is && this.use_gradient_is) {
-      colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel);
+      print_out("set_pixels(float density, float thickness, R_Colour palette) palette", palette.get(0)[0], palette.get(0)[1], "pixels", num_pixel);
+      colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel, RGB);
     }
 
     for(int i = 0 ; i < num_pixel ; i++) {
@@ -1739,6 +1755,7 @@ public class R_Line2D extends R_Graphic {
         pixies.get(i).fill(colors[i]);
       }
     }
+    return colors;
   }
 
   private R_Pair<vec3, vec2> pixel_impl(float range_ordinate, int... colours) {
@@ -1802,6 +1819,14 @@ public class R_Line2D extends R_Graphic {
     this.palette.add(colours);
   }
 
+  /**
+   * 
+   * @return integer list of palette colors
+   */
+  public int [] palette() {
+    return this.palette.get("palette");
+  }
+
 
   private int [] gradient_impl(R_Pix p, int level) {
     int first = p.fill();
@@ -1820,7 +1845,7 @@ public class R_Line2D extends R_Graphic {
         }
       } 
     }
-    return palette.gradient(first, second, level);
+    return palette.gradient(first, second, level, RGB);
   }
 
 

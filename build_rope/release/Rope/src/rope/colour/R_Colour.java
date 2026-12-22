@@ -451,17 +451,30 @@ public class R_Colour extends Rope {
 
 
 
-	public int [] gradient(int colour_a, int colour_b, int num) {
+	@Deprecated public int [] gradient(int colour_a, int colour_b, int num) {
 		int [] arr = new int[num];
 		float step = 1.0f / num;
 		for(int i = 0 ; i < num ; i++) {
 			arr[i] = pa.lerpColor(colour_a, colour_b, step *i);
-			// print_out("index", i);
-			// print_out("hue", pa.hue(arr[i]));
-			// print_out("saturation", pa.saturation(arr[i]));
-			// print_out("brightness", pa.brightness(arr[i]));
-			// print_out("index", i, "alpha", pa.alpha(arr[i]));
-			// arr[i] = pa.lerpColor(colour_a, colour_b, step *i, RGB);
+		}
+		return arr;
+	}
+
+	/**
+	 * create a gradient array int of colors between two colors
+	 * @param colour_a
+	 * @param colour_b
+	 * @param num
+	 * @param colorMode
+	 * @return
+	 */
+	public int [] gradient(int colour_a, int colour_b, int num, int colorMode) {
+		int [] arr = new int[num];
+		float step = 1.0f / num;
+		for(int i = 0 ; i < num ; i++) {
+			// In the future need to remove lerpColor because 
+			// it's bugged when we use HSB need to say the color Mode is RGB
+			arr[i] = pa.lerpColor(colour_a, colour_b, step *i, colorMode);
 		}
 		return arr;
 	}
