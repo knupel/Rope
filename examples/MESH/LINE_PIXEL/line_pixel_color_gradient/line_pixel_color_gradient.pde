@@ -12,6 +12,7 @@ import rope.mesh.R_Line2D;
 import rope.vector.vec2;
 import rope.core.Rope;
 import rope.pixo.R_Pix;
+import rope.pixo.R_Pixies;
 
 Rope r = new Rope();
 
@@ -19,11 +20,11 @@ R_Line2D a;
 R_Line2D b;
 R_Line2D c;
 void setup() {
-    colorMode(HSB,1,1,1,1);
+    // colorMode(HSB,1,1,1,1);
     // colorMode(HSB,360,100,100,100);
     size(400,400,P2D);
-    pixelDensity(1);
-    // background(r.TENEBRE);
+    pixelDensity(2);
+    background(r.TENEBRE);
     a = new R_Line2D(this);
     b = new R_Line2D(this);
     c = new R_Line2D(this);
@@ -34,65 +35,175 @@ void setup() {
 void draw() { }
 
 void mousePressed() {
+    background(r.TENEBRE);
     show();
+    
 
 }
 
 void show() {
+    show_a(false, true);
+    show_b(true, false);
+    show_c(true, false);
+}
+
+void show_a(boolean show_pix_is, boolean show_pts_is) {
+    vec2 pos = new vec2(width/4, height/2);
     // dégradé vers l'autre couleur fonctionne mal
     int start_color = r.MAGENTA;
     int end_color = r.CYAN;
-    init(a, start_color, end_color);
-    end_color = r.GOLD;
-    init(b, start_color, end_color);
+    init(pos, a, start_color, end_color);
     
-    // end_color = r.WHITE;
-    // end_color = color(0, 0,0,0);
+    int [] arr_good;
+    int [] arr_bad;
+    arr_good = init(pos, c, start_color, end_color); // retourne les bonnes couleurs
+    arr_bad = c.get_pixies_colors(); // retourne les mauvaises couleurs
 
-    // bug après le deuxième tirage.
-    end_color = color(hue(r.MAGENTA), saturation(r.MAGENTA),brightness(r.MAGENTA),0);
-    // if(random(1) > 0.5) {
-    //     start_color = r.GOLD;
-    //     end_color = color(hue(r.BLOOD), saturation(r.BLOOD),brightness(r.BLOOD),0);
-    // }
+    for(int i = 0 ; i < arr_good.length && i < arr_bad.length ; i++) {
+        // println("GOOD", arr_good[i], "><", arr_bad[i], "BAD");
+    }
+
+    int ca = arr_good[0];
+    strokeWeight(2);
+    stroke(r.BLACK);
+    fill(ca);
+    circle(pos.x(), pos.y(), 50);
+
+    // bizarre que les longueurs d'array ne soient pas les mêmes.
+    println("sketch test pix len", a.get_pixies().length, " / ",arr_good.length, "arr_good");
+    println("-------------------------------------------------------------------------------");
+
+    if(show_pts_is) {
+        for(int i = 0 ; i < a.get_pixies().length && i < arr_good.length; i++) {
+            R_Pix p = a.get_pixies()[i];
+            float x = p.x();
+            float y = p.y();
+            // int c = arr_good[i]; // good colors but bad length
+            int c = p.fill(); // bad colors but good length
+            stroke(c);
+            strokeWeight(5);
+            point(x,y);
+        }
+    }    
+    if(show_pix_is) a.show_pixels();
+}
+
+
+void show_b(boolean show_pix_is, boolean show_pts_is) {
+    vec2 pos = new vec2(width/2, height/2);
+    // dégradé vers l'autre couleur fonctionne mal
+    int start_color = r.MAGENTA;
+    int end_color = r.GOLD;;
+    init(pos, b, start_color, end_color);
     
-    int [] arr;
-    arr = init(c, start_color, end_color);
-    background(r.BLACK);
-        int ca = arr[0];
-    int ib = int(random(arr.length));
-    int cb = arr[ib];
-    int ic = int(random(arr.length));
-    int cc = arr[ic];
-    println("palette index 0 >>>", ca);
-    println("palette index", ib, " >>>", cb);
-    println("palette index", ic, " >>>", cc);
+    int [] arr_good;
+    int [] arr_bad;
+    arr_good = init(pos, b, start_color, end_color); // retourne les bonnes couleurs
+    arr_bad = b.get_pixies_colors(); // retourne les mauvaises couleurs
+
+    for(int i = 0 ; i < arr_good.length && i < arr_bad.length ; i++) {
+        // println("GOOD", arr_good[i], "><", arr_bad[i], "BAD");
+    }
+
+
+    int ib = int(random(arr_good.length));
+    int cb = arr_good[ib];
+    // println("palette index 0 >>>", ca);
+    // println("palette index", ib, " >>>", cb);
+    // println("palette index", ic, " >>>", cc);
 
     strokeWeight(2);
     stroke(r.BLACK);
     fill(cb);
-    circle(width/4, height/2, 50);
-    fill(ca);
-    circle(width/2, height/2, 50);
+    circle(pos.x(), pos.y(), 50);
+
+    println("sketch test pix len", c.get_pixies().length, " / ",arr_good.length, "arr_good");
+    println("-------------------------------------------------------------------------------");
+
+    
+
+    if(show_pts_is) {
+        for(int i = 0 ; i < c.get_pixies().length && i < arr_good.length; i++) {
+            R_Pix p = c.get_pixies()[i];
+            float x = p.x();
+            float y = p.y();
+            // int c = arr_good[i]; // good colors but bad length
+            int c = p.fill(); // bad colors but good length
+            stroke(c);
+            strokeWeight(5);
+            point(x,y);
+        }
+    }
+
+    if(show_pix_is) b.show_pixels();
+}
+
+
+void show_c(boolean show_pix_is, boolean show_pts_is) {
+    vec2 pos = new vec2(width - width/4, height/2);
+    // dégradé vers l'autre couleur fonctionne mal
+    int start_color = r.MAGENTA;
+    int end_color = color(red(r.MAGENTA), green(r.MAGENTA),blue(r.MAGENTA), 0);
+    if(g.colorMode == 3) {
+        end_color = color(hue(r.MAGENTA), saturation(r.MAGENTA),brightness(r.MAGENTA), 0);
+    }
+    // int end_color = color(hue(r.MAGENTA), saturation(r.MAGENTA),brightness(r.MAGENTA),0);
+
+
+    int [] arr_good;
+    int [] arr_bad;
+    arr_good = init(pos, c, start_color, end_color); // retourne les bonnes couleurs
+    arr_bad = c.get_pixies_colors(); // retourne les mauvaises couleurs
+
+    for(int i = 0 ; i < arr_good.length && i < arr_bad.length ; i++) {
+        // println("GOOD", arr_good[i], "><", arr_bad[i], "BAD");
+    }
+
+    int ic = int(random(arr_good.length));
+    int cc = arr_good[ic];
+    // println("palette index 0 >>>", ca);
+    // println("palette index", ib, " >>>", cb);
+    // println("palette index", ic, " >>>", cc);
+
+    strokeWeight(2);
+    stroke(r.BLACK);
     fill(cc);
-    circle(width - width/4, height/2, 50);
-    a.show_pixels();
-    b.show_pixels();
-    // c.show_pixels();
+    circle(pos.x(), pos.y(), 50);
+
+    // bizarre que les longueurs d'array ne soient pas les mêmes.
+    println("sketch test pix len", c.get_pixies().length, " / ",arr_good.length, "arr_good");
+    println("-------------------------------------------------------------------------------");
+
+    if(show_pts_is) {
+        for(int i = 0 ; i < c.get_pixies().length && i < arr_good.length; i++) {
+            R_Pix p = c.get_pixies()[i];
+            float x = p.x();
+            float y = p.y();
+            // int c = arr_good[i]; // good colors but bad length
+            int c = p.fill(); // bad colors but good length
+            stroke(c);
+            strokeWeight(5);
+            point(x,y);
+        }
+    }
+
+    if(show_pix_is) c.show_pixels();
+
 }
 
 
 
-int  []init(R_Line2D line, int start_color, int end_color) {
+
+int [] init(vec2 pos, R_Line2D line, int start_color, int end_color) {
     int [] arr;
-    println("init: ", start_color, end_color);
-    int x1 = width/2;
+    // println("init: ", start_color, end_color);
+    int x1 = (int)pos.x();
     int x2 = (int)random(width);
-    int y1 = height/2;
+    int y1 = (int)pos.y();
     int y2 = (int)random(height);
     line.set(x1,y1,x2,y2);
-    int pix_height = 5;
-    int pix_density_width = 50;
+    int pix_height = 10;
+    int pix_density_width = 5;
     line.palette(start_color, end_color);
     line.use_gradient_is(true); // Only work with 2 colors
     arr = line.set_pixels(pix_density_width,pix_height);

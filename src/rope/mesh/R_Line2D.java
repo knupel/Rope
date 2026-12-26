@@ -43,6 +43,12 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1727,26 +1733,63 @@ public class R_Line2D extends R_Graphic {
       pixies.clear();
     }
     // check if it's growth or classic system
+    //
+    //
+    //
+    //
+    // Check la couche alpha de la palette de couleur afin de pouvoir mieux gérer le problème que cause
+    // la présence de l'alpha dans les dégradés.
+    //
+    //
+    //
     int [] colors = palette.get();
+    int c_start = palette.get(0)[0];
+    int c_end = palette.get(0)[1];
+    // in case there is alpha chanel remove it.
+    if(pa.g.colorMode == 3) {
+      c_start = pa.color(hue(c_start), saturation(c_start), brightness(c_start));
+      c_end = pa.color(hue(c_end), saturation(c_end), brightness(c_end));
+    } else {
+      c_start = pa.color(red(c_start), green(c_start), blue(c_start));
+      c_end = pa.color(red(c_end), green(c_end), blue(c_end));
+    }
+    // apply gradient without alpha chanel
     if(!this.growth_is && this.use_gradient_is) {
-      colors = palette.gradient(palette.get(0)[0], palette.get(0)[1], num_pixel, RGB);
+      colors = palette.gradient(c_start, c_end, num_pixel, RGB);
     }
 
+
+
+    ///////////////////////////
+    //
+    //
+    // Le problème doit être par là
+    //
+    //
+    ///////////////////////////
+    print_out("num pixel", num_pixel, "colors length", colors.length);
+    int count_test = 0;
     for(int i = 0 ; i < num_pixel ; i++) {
       R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
       if(pair != null) {
+        // les coleur sont mises sur la pair.b();
+        count_test++;
         set_pixel(pair.a(), pair.b());
       }
     }
+    print_out("Final count", count_test, " / ", num_pixel, "pixies", pixies.size());
     // sort pixels in the normal position to apply the color in the good position to display correctly the gradient.
     if(this.use_gradient_is && colors.length == pixies.size()) {
       pixies.sort('z');
       if(a.x() > b.x()) {
         reverse(colors);
       }
-      for(int i = 0 ; i < colors.length ; i++) {
-        pixies.get(i).fill(colors[i]);
-      }
+      // for(int i = 0 ; i < colors.length ; i++) {
+      //   pixies.get(i).fill(colors[i]);
+      // }
+    }
+    for(int i = 0 ; i < colors.length ; i++) {
+      pixies.get(i).fill(colors[i]);
     }
     return colors;
   }
@@ -1772,12 +1815,12 @@ public class R_Line2D extends R_Graphic {
         c = colours[which];
       }
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
-      if(use_gradient_is && !growth_is) {
-        c = colours[index];
-        if(pixies.size() < index) {
-          pixies.get(index).fill(c);
-        }  
-      }
+      // if(use_gradient_is && !growth_is) {
+      //   c = colours[index];
+      //   if(pixies.size() < index) {
+      //     pixies.get(index).fill(c);
+      //   }  
+      // }
       pair.b(new vec2(c, which));
     }
     return pair;
@@ -1802,22 +1845,7 @@ public class R_Line2D extends R_Graphic {
   }
 
 
-  /**
-   * 
-   * @param colours list of color can be use to design the line
-   */
-  public void palette(int... colours) {
-    this.palette.clear();
-    this.palette.add(colours);
-  }
 
-  /**
-   * 
-   * @return integer list of palette colors
-   */
-  public int [] palette() {
-    return this.palette.get("palette");
-  }
 
 
   private int [] gradient_impl(R_Pix p, int level) {
@@ -2160,6 +2188,43 @@ public class R_Line2D extends R_Graphic {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ///////////////////
+  // Utils PIXEL
+  //////////////////////
+
+  /**
+   * 
+   * @param colours list of color can be use to design the line
+   */
+  public void palette(int... colours) {
+    this.palette.clear();
+    this.palette.add(colours);
+  }
+
+  /**
+   * 
+   * @return integer list of palette colors
+   */
+  public int [] palette() {
+    return this.palette.get("palette");
+  }
+
+
+
+  
   /**
    * 
    * @return the array of pixels a long the line if it's possible.
@@ -2171,12 +2236,39 @@ public class R_Line2D extends R_Graphic {
     return null;
   }
 
+  /**
+   * 
+   * @return the rray color of pixies
+   */
+  public int [] get_pixies_colors() {
+    if(this.pixies != null) {
+      return this.pixies.array_colors();
+    }
+    return null;
+  }
+
+  /**
+   * 
+   * @return
+   */
   public R_Pix [] get_pixies_growth() {
     if(this.pixies_growth != null) {
       return this.pixies_growth.array();
     }
     return null;
   }
+
+    /**
+   * 
+   * @return the rray color of pixies
+   */
+  public int [] get_pixies_growth_colors() {
+    if(this.pixies_growth != null) {
+      return this.pixies_growth.array_colors();
+    }
+    return null;
+  }
+
 
   public boolean pixels_is() {
     if(this.pixies == null || this.pixies.size() == 0) {

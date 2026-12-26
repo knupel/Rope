@@ -61,6 +61,14 @@ public class R_Pixies extends Rope {
     return list.toArray(R_Pix[]::new);
   }
 
+  public int [] array_colors() {
+    int [] arr = new int[size()];
+    for(int i = 0 ; i < arr.length ; i++) {
+      arr[i] = list.get(i).fill();
+    }
+    return arr;
+  }
+
   public void remove(int index) {
     if(index >= 0 && index < list.size()) {
       list.remove(index);

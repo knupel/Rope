@@ -270,8 +270,14 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../pixo/R_Pix.html" title="class in rope.pixo">R_Pix</a>[]</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get_pixies()" class="member-name-link">get_pixies</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../pixo/R_Pix.html" title="class in rope.pixo">R_Pix</a>[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get_pixies_growth()" class="member-name-link">get_pixies_growth</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get_pixies_colors()" class="member-name-link">get_pixies_colors</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../pixo/R_Pix.html" title="class in rope.pixo">R_Pix</a>[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get_pixies_growth()" class="member-name-link">get_pixies_growth</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get_pixies_growth_colors()" class="member-name-link">get_pixies_growth_colors</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../vector/vec2.html" title="class in rope.vector">vec2</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get_point(float)" class="member-name-link">get_point</a><wbr>(float&nbsp;normal_abscissa)</code></div>
@@ -570,7 +576,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">use for definitive changement</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int[]</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set_pixels(float)" class="member-name-link">set_pixels</a><wbr>(float&nbsp;density)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int[]</code></div>
@@ -1617,10 +1623,12 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="set_pixels(float)">
 <h3>set_pixels</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">set_pixels</span><wbr><span class="parameters">(float&nbsp;density)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">set_pixels</span><wbr><span class="parameters">(float&nbsp;density)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>density</code> - the ratio abscissa of pixels along the line from 0 to 1 usualy</dd>
+<dt>Returns:</dt>
+<dd>array colors</dd>
 </dl>
 </section>
 </li>
@@ -1633,6 +1641,8 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>density</code> - the ratio abscissa of pixels along the line from 0 to 1</dd>
 <dd><code>thickness</code> - is the strokeWeight / ordinate of your line in pixel point</dd>
+<dt>Returns:</dt>
+<dd>array colors</dd>
 </dl>
 </section>
 </li>
@@ -1647,26 +1657,8 @@ loadScripts(document, 'script');</script>
 <dd><code>density</code> - the ratio abscissa of pixels along the line from 0 to 1</dd>
 <dd><code>thickness</code> - is the strokeWeight / ordinate of your line in pixel point</dd>
 <dd><code>palette</code> - list of int color to create the pixel line</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="palette(int...)">
-<h3>palette</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">palette</span><wbr><span class="parameters">(int...&nbsp;colours)</span></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>colours</code> - list of color can be use to design the line</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="palette()">
-<h3>palette</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">palette</span>()</div>
-<dl class="notes">
 <dt>Returns:</dt>
-<dd>integer list of palette colors</dd>
+<dd>array colors</dd>
 </dl>
 </section>
 </li>
@@ -1778,6 +1770,26 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="palette(int...)">
+<h3>palette</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">palette</span><wbr><span class="parameters">(int...&nbsp;colours)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>colours</code> - list of color can be use to design the line</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="palette()">
+<h3>palette</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">palette</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>integer list of palette colors</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="get_pixies()">
 <h3>get_pixies</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../pixo/R_Pix.html" title="class in rope.pixo">R_Pix</a>[]</span>&nbsp;<span class="element-name">get_pixies</span>()</div>
@@ -1788,9 +1800,32 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="get_pixies_colors()">
+<h3>get_pixies_colors</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">get_pixies_colors</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the rray color of pixies</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="get_pixies_growth()">
 <h3>get_pixies_growth</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../pixo/R_Pix.html" title="class in rope.pixo">R_Pix</a>[]</span>&nbsp;<span class="element-name">get_pixies_growth</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="get_pixies_growth_colors()">
+<h3>get_pixies_growth_colors</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name">get_pixies_growth_colors</span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the rray color of pixies</dd>
+</dl>
 </section>
 </li>
 <li>
