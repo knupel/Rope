@@ -16,14 +16,18 @@ import rope.pixo.R_Pixies;
 
 Rope r = new Rope();
 
+PImage img;
 R_Line2D a;
 R_Line2D b;
 R_Line2D c;
 void setup() {
-    // colorMode(HSB,1,1,1,1);
+    size(459,600,P2D);
+    colorMode(HSB,1,1,1,1);
+    img = loadImage("small_dame_hermine.jpg");
     // colorMode(HSB,360,100,100,100);
-    size(400,400,P2D);
-    pixelDensity(2);
+    
+    
+    pixelDensity(1);
     background(r.TENEBRE);
     a = new R_Line2D(this);
     b = new R_Line2D(this);
@@ -35,16 +39,16 @@ void setup() {
 void draw() { }
 
 void mousePressed() {
-    background(r.TENEBRE);
+    image(img,0,0);
+    //background(r.TENEBRE);
     show();
-    
-
 }
 
 void show() {
-    show_a(false, true);
-    show_b(true, false);
-    show_c(true, false);
+    // show_a(false, true);
+    // show_b(true, false);
+    show_alpha(true, false);
+    // show_alpha(false, true);
 }
 
 void show_a(boolean show_pix_is, boolean show_pts_is) {
@@ -139,15 +143,16 @@ void show_b(boolean show_pix_is, boolean show_pts_is) {
 }
 
 
-void show_c(boolean show_pix_is, boolean show_pts_is) {
+void show_alpha(boolean show_pix_is, boolean show_pts_is) {
     vec2 pos = new vec2(width - width/4, height/2);
     // dégradé vers l'autre couleur fonctionne mal
     int start_color = r.MAGENTA;
-    int end_color = color(red(r.MAGENTA), green(r.MAGENTA),blue(r.MAGENTA), 0);
+    float alpha_val = 0;
+    // float alpha_val = g.colorModeA;
+    int end_color = color(red(r.MAGENTA), green(r.MAGENTA),blue(r.MAGENTA), alpha_val);
     if(g.colorMode == 3) {
-        end_color = color(hue(r.MAGENTA), saturation(r.MAGENTA),brightness(r.MAGENTA), 0);
+        end_color = color(hue(r.MAGENTA), saturation(r.MAGENTA),brightness(r.MAGENTA), alpha_val);
     }
-    // int end_color = color(hue(r.MAGENTA), saturation(r.MAGENTA),brightness(r.MAGENTA),0);
 
 
     int [] arr_good;
@@ -182,7 +187,7 @@ void show_c(boolean show_pix_is, boolean show_pts_is) {
             // int c = arr_good[i]; // good colors but bad length
             int c = p.fill(); // bad colors but good length
             stroke(c);
-            strokeWeight(5);
+            strokeWeight(2);
             point(x,y);
         }
     }
@@ -202,8 +207,8 @@ int [] init(vec2 pos, R_Line2D line, int start_color, int end_color) {
     int y1 = (int)pos.y();
     int y2 = (int)random(height);
     line.set(x1,y1,x2,y2);
-    int pix_height = 10;
-    int pix_density_width = 5;
+    int pix_height = 30;
+    int pix_density_width = 200;
     line.palette(start_color, end_color);
     line.use_gradient_is(true); // Only work with 2 colors
     arr = line.set_pixels(pix_density_width,pix_height);

@@ -7,8 +7,8 @@
  *  |_| \_\  \___/  |_ |   |______/
  * 
 * R_Pix
-* v 0.5.0
-* 2021-2023
+* v 0.6.0
+* 2021-2026
 * @author @knupel
 * @see https://github.com/knupel/Rope
 */
@@ -19,20 +19,21 @@ package rope.pixo;
 
 import rope.core.Rope;
 import rope.vector.vec3;
-import rope.vector.vec6;
+import rope.vector.vec5;
 
 public class R_Pix extends Rope {
-	protected vec6 body;
+	protected vec5 body;
+	protected int colour = BLACK;
 	protected int id = Integer.MIN_VALUE;
 	// private vec6 id;
 	// we lost 2 FPS with one million of particle
 
   public R_Pix() {
-		this.body = new vec6(0,0,0,0,0,BLACK);
+		this.body = new vec5(0,0,0,0,0);
   }
 
 	public R_Pix(int x, int y, int width, int height) {
-		this.body = new vec6(x,y,0,0,0,BLACK);
+		this.body = new vec5(x,y,0,0,0);
 		set_entry_impl(x, y, width, height);
   }
 
@@ -167,20 +168,28 @@ public class R_Pix extends Rope {
 	}
 
 
+	@Deprecated public void fill(int fill) {
+		this.colour = fill;
+	}
+	
+	@Deprecated public int fill() {
+		return this.colour;
+	}
+
   /**
    * 
-   * @param fill set colour of the pixel
+   * @param colour set colour of the pixel
    */
-	public void fill(int fill) {
-		this.body.f(fill);
+	public void colour(int colour) {
+		this.colour = colour;
 	}
 	
 	/**
 	 * 
 	 * @return colour of the pixel
 	 */
-	public int fill() {
-		return (int)this.body.f();
+	public int colour() {
+		return this.colour;
 	}
 
 	/**
@@ -190,6 +199,7 @@ public class R_Pix extends Rope {
 	public R_Pix copy() {
 		R_Pix p = new R_Pix();
 		p.body = body.copy();
+		p.colour = this.colour;
 		p.id = this.id;
 		return p;
 	}

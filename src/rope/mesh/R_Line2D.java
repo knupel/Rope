@@ -49,6 +49,19 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1732,67 +1745,100 @@ public class R_Line2D extends R_Graphic {
     } else {
       pixies.clear();
     }
-    // check if it's growth or classic system
-    //
-    //
-    //
-    //
-    // Check la couche alpha de la palette de couleur afin de pouvoir mieux gérer le problème que cause
-    // la présence de l'alpha dans les dégradés.
-    //
-    //
-    //
+
     int [] colors = palette.get();
+    float [] alphas = new float[num_pixel];
     int c_start = palette.get(0)[0];
     int c_end = palette.get(0)[1];
-    // in case there is alpha chanel remove it.
-    if(pa.g.colorMode == 3) {
-      c_start = pa.color(hue(c_start), saturation(c_start), brightness(c_start));
-      c_end = pa.color(hue(c_end), saturation(c_end), brightness(c_end));
-    } else {
-      c_start = pa.color(red(c_start), green(c_start), blue(c_start));
-      c_end = pa.color(red(c_end), green(c_end), blue(c_end));
+    boolean alpha_is = false;
+    float a_start = alpha(c_start);
+    float a_end = alpha(c_end);
+
+    // check if there is an alpha chanel
+    // if there is create an array of value alpha
+    if(a_start != pa.g.colorModeA || a_end != pa.g.colorModeA) {
+      alpha_is = true;
+      float range = abs(a_start - a_end);
+      float step = range / num_pixel;
+      if(a_start > a_end) {
+        for(int i = 0 ; i < num_pixel ; i++) {
+          alphas[i] = a_end += step;
+        }
+      } else {
+        for(int i = 0 ; i < num_pixel ; i++) {
+          alphas[i] = a_start += step;
+        }
+      }
+      
     }
+
     // apply gradient without alpha chanel
     if(!this.growth_is && this.use_gradient_is) {
       colors = palette.gradient(c_start, c_end, num_pixel, RGB);
     }
 
 
-
-    ///////////////////////////
-    //
-    //
-    // Le problème doit être par là
-    //
-    //
-    ///////////////////////////
-    print_out("num pixel", num_pixel, "colors length", colors.length);
-    int count_test = 0;
     for(int i = 0 ; i < num_pixel ; i++) {
       R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
       if(pair != null) {
         // les coleur sont mises sur la pair.b();
-        count_test++;
         set_pixel(pair.a(), pair.b());
       }
     }
-    print_out("Final count", count_test, " / ", num_pixel, "pixies", pixies.size());
     // sort pixels in the normal position to apply the color in the good position to display correctly the gradient.
     if(this.use_gradient_is && colors.length == pixies.size()) {
       pixies.sort('z');
       if(a.x() > b.x()) {
         reverse(colors);
+        // reverse(alphas);
       }
-      // for(int i = 0 ; i < colors.length ; i++) {
-      //   pixies.get(i).fill(colors[i]);
-      // }
     }
-    for(int i = 0 ; i < colors.length ; i++) {
-      pixies.get(i).fill(colors[i]);
+    
+    ///////////////////////////
+    //
+    //
+    // Maintenant il faut faire le cas alpha quand il n'y a pas de dégradé
+    //
+    //
+    //
+
+    if(alpha_is) {
+      float [] cm = getColorMode(pa.g);
+      pa.colorMode(RGB,1);
+      // case gradient
+      if(this.use_gradient_is && colors.length == pixies.size()) {
+        // for the future try to use a dirrefrent loop to be fast like for(R_Pix p : pixies)...
+        for(int i = 0 ; i < colors.length ; i++) {
+          R_Pix p = pixies.get(i);
+          float alpha = alphas[i];
+          int c0 = pa.g.get((int)p.x(), (int)p.y());
+          int c1 = colors[i];
+          float ca = mix(red(c0), red(c1), alpha);
+          float cb = mix(green(c0), green(c1), alpha);
+          float cc = mix(blue(c0), blue(c1), alpha);
+          int c = color(ca,cb,cc);
+          pixies.get(i).colour(c);
+        }
+      }
+      // case classic alpha
+      //
+      // 
+      // write code here
+      //
+      //
+      pa.colorMode((int)cm[0],(int)cm[1],(int)cm[2],(int)cm[3],(int)cm[4]);    
+    } else {
+      for(int i = 0 ; i < colors.length ; i++) {
+        pixies.get(i).colour(colors[i]);
+      }
     }
+    
     return colors;
   }
+
+
+
+
 
   private R_Pair<vec3, vec2> pixel_impl(float range_ordinate, int... colours) {
     return pixel_impl(0, range_ordinate, colours);
@@ -1815,12 +1861,6 @@ public class R_Line2D extends R_Graphic {
         c = colours[which];
       }
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
-      // if(use_gradient_is && !growth_is) {
-      //   c = colours[index];
-      //   if(pixies.size() < index) {
-      //     pixies.get(index).fill(c);
-      //   }  
-      // }
       pair.b(new vec2(c, which));
     }
     return pair;
@@ -1840,7 +1880,7 @@ public class R_Line2D extends R_Graphic {
       p.set_entry(round(pos.x()),round(pos.y()), pa.g.width, pa.g.height);
     }
     p.z(pos.z());
-    p.fill((int)info.x());
+    p.colour((int)info.x());
     p.id((int)info.y());
   }
 
@@ -1849,9 +1889,9 @@ public class R_Line2D extends R_Graphic {
 
 
   private int [] gradient_impl(R_Pix p, int level) {
-    int first = p.fill();
+    int first = p.colour();
     int first_id = p.id();
-    int second = p.fill();
+    int second = p.colour(); // just initialization
     int [] arr = palette.get("palette");
     if(arr.length > 1) {
       for(int i = 0 ; i < arr.length ; i++) {
@@ -2163,7 +2203,6 @@ public class R_Line2D extends R_Graphic {
       // angle += (PI*0.5f);
       angle += jitter;
       // angle += random(-jitter,jitter);
-      // print_out("count", count, "angle", angle, "buf", buf, "coord", coord_ref);
       count++;
       pixel_in_field(field, coord_ref, angle, step, jitter, count);
     }

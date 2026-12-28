@@ -13,7 +13,7 @@
  * @author @knupel
  * @see https://github.com/knupel/Rope
  * 2014-2026
- * v 0.7.1
+ * v 0.7.2
  * 
  */
 
@@ -1256,15 +1256,15 @@ public float abs(float arg) {
 	}
 
 	public vec2 mix(vec2 x, vec2 y, vec2 a) {
-		return new vec2(mix(x.x,y.x,a.x),mix(x.y,y.y,a.y));
+		return new vec2(mix(x.x(),y.x(),a.x()),mix(x.y(),y.y(),a.y()));
 	}
 
 	public vec3 mix(vec3 x, vec3 y, vec3 a) {
-		return new vec3(mix(x.x,y.x,a.x),mix(x.y,y.y,a.y),mix(x.z,y.z,a.z));
+		return new vec3(mix(x.x(),y.x(),a.x()),mix(x.y(),y.y(),a.y()),mix(x.z(),y.z(),a.z()));
 	}
 
 	public vec4 mix(vec4 x, vec4 y, vec4 a) {
-		return new vec4(mix(x.x,y.x,a.x),mix(x.y,y.y,a.y),mix(x.z,y.z,a.z),mix(x.w,y.w,a.w));
+		return new vec4(mix(x.x(),y.x(),a.x()),mix(x.y(),y.y(),a.y()),mix(x.z(),y.z(),a.z()),mix(x.w(),y.w(),a.w()));
 	}
 
 	// FRACT
@@ -1278,15 +1278,15 @@ public float abs(float arg) {
 	}
 
 	public vec2 fract(vec2 v) {
-		return new vec2(fract(v.x),fract(v.y));
+		return new vec2(fract(v.x()),fract(v.y()));
 	}
 
 	public vec3 fract(vec3 v) {
-		return new vec3(fract(v.x),fract(v.y),fract(v.z));
+		return new vec3(fract(v.x()),fract(v.y()),fract(v.z()));
 	}
 
 	public vec4 fract(vec4 v) {
-		return new vec4(fract(v.x),fract(v.y),fract(v.z),fract(v.w));
+		return new vec4(fract(v.x()),fract(v.y()),fract(v.z()),fract(v.w()));
 	}
 
 	// SIGN
@@ -1304,15 +1304,15 @@ public float abs(float arg) {
 	}
 
 	public vec2 sign(vec2 x) {
-		return new vec2(sign(x.x),sign(x.y));
+		return new vec2(sign(x.x()),sign(x.y()));
 	}
 
 	public vec3 sign(vec3 x) {
-		return new vec3(sign(x.x),sign(x.y),sign(x.z));
+		return new vec3(sign(x.x()),sign(x.y()),sign(x.z()));
 	}
 
 	public vec4 sign(vec4 x) {
-		return new vec4(sign(x.x),sign(x.y),sign(x.z),sign(x.w));
+		return new vec4(sign(x.x()),sign(x.y()),sign(x.z()),sign(x.w()));
 	}
 
 

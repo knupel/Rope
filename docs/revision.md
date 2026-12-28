@@ -14,6 +14,12 @@
 > change function `void set_pixels()` to `int [] set_pixels`
 > add function `int [] palette()` return the main colors palette of the the line
 
+> R_Pix
+> change param body from `vec6` to `vec5`
+> add argument color `int colour`
+> Deprecated function `fill()` to introduc function `colour()`
+
+
 > R_Pixo
 > add contructor to class `R_Pixo` to equalize with class `R_Pix`
 
