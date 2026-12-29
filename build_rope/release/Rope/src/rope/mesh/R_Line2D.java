@@ -60,6 +60,9 @@ import rope.vector.vec3;
 
 
 
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1734,6 +1737,7 @@ public class R_Line2D extends R_Graphic {
    */
   public int [] set_pixels(float density, float thickness, R_Colour palette) {
     int num_pixel = (int)(dist() * density);
+    float [] cm = getColorMode(pa.g);
     if(thickness <= 0) {
       thickness = 0.1f;
     }
@@ -1743,28 +1747,21 @@ public class R_Line2D extends R_Graphic {
     } else {
       pixies.clear();
     }
-    // check if it's growth or classic system
-    //
-    //
-    //
-    //
-    // Check la couche alpha de la palette de couleur afin de pouvoir mieux gérer le problème que cause
-    // la présence de l'alpha dans les dégradés.
-    //
-    //
-    //
+
     int [] colors = palette.get();
     float [] alphas = new float[num_pixel];
     int c_start = palette.get(0)[0];
     int c_end = palette.get(0)[1];
     boolean alpha_is = false;
-    float a_start = alpha(c_start);
+    // because the mix function is normalize we need to divide the value by the curent alpha of the using colorMode
+    float a_start = alpha(c_start) ;
     float a_end = alpha(c_end);
 
     // check if there is an alpha chanel
     // if there is create an array of value alpha
     if(a_start != pa.g.colorModeA || a_end != pa.g.colorModeA) {
-      print_out("il y a transparence, alors on utlise l'alpha");
+      a_start /= cm[4];
+      a_end /= cm[4];
       alpha_is = true;
       float range = abs(a_start - a_end);
       float step = range / num_pixel;
@@ -1786,38 +1783,31 @@ public class R_Line2D extends R_Graphic {
     }
 
 
-
-    ///////////////////////////
-    //
-    //
-    // Le problème doit être par là
-    //
-    //
-    ///////////////////////////
-    print_out("num pixel", num_pixel, "colors length", colors.length);
-    int count_test = 0;
     for(int i = 0 ; i < num_pixel ; i++) {
       R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
       if(pair != null) {
         // les coleur sont mises sur la pair.b();
-        count_test++;
         set_pixel(pair.a(), pair.b());
       }
     }
-    print_out("Final count", count_test, " / ", num_pixel, "pixies", pixies.size());
     // sort pixels in the normal position to apply the color in the good position to display correctly the gradient.
     if(this.use_gradient_is && colors.length == pixies.size()) {
       pixies.sort('z');
       if(a.x() > b.x()) {
         reverse(colors);
-        reverse(alphas);
+        // reverse(alphas);
       }
-      // for(int i = 0 ; i < colors.length ; i++) {
-      //   pixies.get(i).fill(colors[i]);
-      // }
     }
+    
+    ///////////////////////////
+    //
+    //
+    // Maintenant il faut faire le cas alpha quand il n'y a pas de dégradé
+    //
+    //
+    //
+
     if(alpha_is) {
-      float [] cm = getColorMode(pa.g);
       pa.colorMode(RGB,1);
       // case gradient
       if(this.use_gradient_is && colors.length == pixies.size()) {
@@ -1834,6 +1824,12 @@ public class R_Line2D extends R_Graphic {
           pixies.get(i).colour(c);
         }
       }
+      // case classic alpha
+      //
+      // 
+      // write code here
+      //
+      //
       pa.colorMode((int)cm[0],(int)cm[1],(int)cm[2],(int)cm[3],(int)cm[4]);    
     } else {
       for(int i = 0 ; i < colors.length ; i++) {
@@ -1843,6 +1839,10 @@ public class R_Line2D extends R_Graphic {
     
     return colors;
   }
+
+
+
+
 
   private R_Pair<vec3, vec2> pixel_impl(float range_ordinate, int... colours) {
     return pixel_impl(0, range_ordinate, colours);
@@ -1865,12 +1865,6 @@ public class R_Line2D extends R_Graphic {
         c = colours[which];
       }
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
-      // if(use_gradient_is && !growth_is) {
-      //   c = colours[index];
-      //   if(pixies.size() < index) {
-      //     pixies.get(index).fill(c);
-      //   }  
-      // }
       pair.b(new vec2(c, which));
     }
     return pair;
@@ -2213,7 +2207,6 @@ public class R_Line2D extends R_Graphic {
       // angle += (PI*0.5f);
       angle += jitter;
       // angle += random(-jitter,jitter);
-      // print_out("count", count, "angle", angle, "buf", buf, "coord", coord_ref);
       count++;
       pixel_in_field(field, coord_ref, angle, step, jitter, count);
     }

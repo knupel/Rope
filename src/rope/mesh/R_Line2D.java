@@ -62,6 +62,7 @@ import rope.vector.vec3;
 
 
 
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1736,6 +1737,7 @@ public class R_Line2D extends R_Graphic {
    */
   public int [] set_pixels(float density, float thickness, R_Colour palette) {
     int num_pixel = (int)(dist() * density);
+    float [] cm = getColorMode(pa.g);
     if(thickness <= 0) {
       thickness = 0.1f;
     }
@@ -1751,12 +1753,15 @@ public class R_Line2D extends R_Graphic {
     int c_start = palette.get(0)[0];
     int c_end = palette.get(0)[1];
     boolean alpha_is = false;
-    float a_start = alpha(c_start);
+    // because the mix function is normalize we need to divide the value by the curent alpha of the using colorMode
+    float a_start = alpha(c_start) ;
     float a_end = alpha(c_end);
 
     // check if there is an alpha chanel
     // if there is create an array of value alpha
     if(a_start != pa.g.colorModeA || a_end != pa.g.colorModeA) {
+      a_start /= cm[4];
+      a_end /= cm[4];
       alpha_is = true;
       float range = abs(a_start - a_end);
       float step = range / num_pixel;
@@ -1803,7 +1808,6 @@ public class R_Line2D extends R_Graphic {
     //
 
     if(alpha_is) {
-      float [] cm = getColorMode(pa.g);
       pa.colorMode(RGB,1);
       // case gradient
       if(this.use_gradient_is && colors.length == pixies.size()) {

@@ -22,13 +22,10 @@ R_Line2D b;
 R_Line2D c;
 void setup() {
     size(459,600,P2D);
-    colorMode(HSB,1,1,1,1);
+    // colorMode(RGB,1,1,1,1);
     img = loadImage("small_dame_hermine.jpg");
-    // colorMode(HSB,360,100,100,100);
-    
-    
+    image(img,0,0);    
     pixelDensity(1);
-    background(r.TENEBRE);
     a = new R_Line2D(this);
     b = new R_Line2D(this);
     c = new R_Line2D(this);
@@ -40,13 +37,12 @@ void draw() { }
 
 void mousePressed() {
     image(img,0,0);
-    //background(r.TENEBRE);
     show();
 }
 
 void show() {
-    // show_a(false, true);
-    // show_b(true, false);
+    show_a(false, true);
+    show_b(true, false);
     show_alpha(true, false);
     // show_alpha(false, true);
 }
@@ -207,8 +203,8 @@ int [] init(vec2 pos, R_Line2D line, int start_color, int end_color) {
     int y1 = (int)pos.y();
     int y2 = (int)random(height);
     line.set(x1,y1,x2,y2);
-    int pix_height = 30;
-    int pix_density_width = 200;
+    int pix_height = 5;
+    int pix_density_width = 20;
     line.palette(start_color, end_color);
     line.use_gradient_is(true); // Only work with 2 colors
     arr = line.set_pixels(pix_density_width,pix_height);
