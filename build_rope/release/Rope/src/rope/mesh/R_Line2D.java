@@ -63,6 +63,9 @@ import rope.vector.vec3;
 
 
 
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1748,11 +1751,35 @@ public class R_Line2D extends R_Graphic {
       pixies.clear();
     }
 
-    int [] colors = palette.get();
+    
     float [] alphas = new float[num_pixel];
+    // boolean alpha_is = false;
+
+    int [] colors = palette.get(); // initialization
+
+
+    for(int i = 0 ; i < num_pixel ; i++) {
+      R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
+      if(pair != null) {
+        // les coleur sont mises sur la pair.b();
+        set_pixel(pair.a(), pair.b());
+      }
+    }
+
+    if(this.use_gradient_is) {
+      colors = gradient_classic_impl(cm, alphas, num_pixel);
+    }
+
+    return colors;
+  }
+
+
+  private int [] gradient_classic_impl(float [] cm, float [] alphas, int num_pix) {
+    boolean alpha_is = false;
+
+    int [] colors = palette.get();
     int c_start = palette.get(0)[0];
     int c_end = palette.get(0)[1];
-    boolean alpha_is = false;
     // because the mix function is normalize we need to divide the value by the curent alpha of the using colorMode
     float a_start = alpha(c_start) ;
     float a_end = alpha(c_end);
@@ -1764,33 +1791,23 @@ public class R_Line2D extends R_Graphic {
       a_end /= cm[4];
       alpha_is = true;
       float range = abs(a_start - a_end);
-      float step = range / num_pixel;
+      float step = range / num_pix;
       if(a_start > a_end) {
-        for(int i = 0 ; i < num_pixel ; i++) {
+        for(int i = 0 ; i < num_pix ; i++) {
           alphas[i] = a_end += step;
         }
       } else {
-        for(int i = 0 ; i < num_pixel ; i++) {
+        for(int i = 0 ; i < num_pix ; i++) {
           alphas[i] = a_start += step;
         }
       }
-      
     }
 
     // apply gradient without alpha chanel
     if(!this.growth_is && this.use_gradient_is) {
-      colors = palette.gradient(c_start, c_end, num_pixel, RGB);
+      colors = palette.gradient(c_start, c_end, num_pix, RGB);
     }
 
-
-    for(int i = 0 ; i < num_pixel ; i++) {
-      R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
-      if(pair != null) {
-        // les coleur sont mises sur la pair.b();
-        set_pixel(pair.a(), pair.b());
-      }
-    }
-    // sort pixels in the normal position to apply the color in the good position to display correctly the gradient.
     if(this.use_gradient_is && colors.length == pixies.size()) {
       pixies.sort('z');
       if(a.x() > b.x()) {
@@ -1798,14 +1815,6 @@ public class R_Line2D extends R_Graphic {
         // reverse(alphas);
       }
     }
-    
-    ///////////////////////////
-    //
-    //
-    // Maintenant il faut faire le cas alpha quand il n'y a pas de dégradé
-    //
-    //
-    //
 
     if(alpha_is) {
       pa.colorMode(RGB,1);
@@ -1836,8 +1845,9 @@ public class R_Line2D extends R_Graphic {
         pixies.get(i).colour(colors[i]);
       }
     }
-    
+
     return colors;
+
   }
 
 
