@@ -66,6 +66,7 @@ import rope.vector.vec3;
 
 
 
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1752,11 +1753,7 @@ public class R_Line2D extends R_Graphic {
     }
 
     
-    float [] alphas = new float[num_pixel];
-    // boolean alpha_is = false;
-
     int [] colors = palette.get(); // initialization
-
 
     for(int i = 0 ; i < num_pixel ; i++) {
       R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
@@ -1767,14 +1764,15 @@ public class R_Line2D extends R_Graphic {
     }
 
     if(this.use_gradient_is) {
-      colors = gradient_classic_impl(cm, alphas, num_pixel);
+      colors = gradient_classic_impl(cm, num_pixel);
     }
 
     return colors;
   }
 
 
-  private int [] gradient_classic_impl(float [] cm, float [] alphas, int num_pix) {
+  private int [] gradient_classic_impl(float [] cm, int num_pix) {
+    float [] alphas = new float[num_pix];
     boolean alpha_is = false;
 
     int [] colors = palette.get();
@@ -1839,9 +1837,7 @@ public class R_Line2D extends R_Graphic {
         pixies.get(i).colour(colors[i]);
       }
     }
-
     return colors;
-
   }
 
 
@@ -2137,7 +2133,7 @@ public class R_Line2D extends R_Graphic {
     int [] col = new int[level];
     if(!use_gradient_is) {
       for(int i = 0 ; i < level ; i++) {
-        col[i] = p.fill();
+        col[i] = p.colour();
       }
     } else {
       col = gradient_impl(p, level);
@@ -2146,7 +2142,7 @@ public class R_Line2D extends R_Graphic {
     R_Pix [] buf_growth = new R_Pix[level];
     buf_growth[0] = p.copy();
     buf_growth[0].w(dir);
-    buf_growth[0].fill(col[0]);
+    buf_growth[0].colour(col[0]);
     if(field_is && field != null) {
       growth_distribution_yes_field(field, buf_growth, col, p, level, step, half_fov, abs_pos);
     } else {
