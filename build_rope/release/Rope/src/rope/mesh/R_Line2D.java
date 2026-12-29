@@ -24,10 +24,12 @@ import rope.mesh.R_Shape;
 import rope.pixo.R_Pix;
 import rope.pixo.R_Pixies;
 import rope.utils.R_Pair;
+import rope.vector.ivec2;
 import rope.vector.ivec6;
 import rope.vector.vec;
 import rope.vector.vec2;
 import rope.vector.vec3;
+
 
 
 
@@ -1322,7 +1324,7 @@ public class R_Line2D extends R_Graphic {
     if(pixel_density_is()) {
       loadPixels();
       for(int i = 0 ; i < num_pixel ; i++) {
-        R_Pair<vec3, vec2> pair = pixel_impl(range_ordinate, this.palette.get());
+        R_Pair<vec3, ivec2> pair = pixel_impl(range_ordinate, this.palette.get());
         if(pair != null) {
           plot(pair.a().xy().mult(pa.displayDensity()), (int)pair.b().x());
         }
@@ -1333,7 +1335,7 @@ public class R_Line2D extends R_Graphic {
     // without pixel density
     loadPixels();
     for(int i = 0 ; i < num_pixel ; i++) {
-      R_Pair<vec3, vec2> pair = pixel_impl(range_ordinate, this.palette.get());
+      R_Pair<vec3, ivec2> pair = pixel_impl(range_ordinate, this.palette.get());
       if(pair != null) {
         plot(pair.a().xy(), (int)pair.b().x());
       }
@@ -1365,7 +1367,7 @@ public class R_Line2D extends R_Graphic {
     if(pixel_density_is()) {
       loadPixels();
       for(int i = 0 ; i < num_pixel ; i++) {
-        R_Pair<vec3, vec2> pair = pixel_impl(range_ordinate, this.palette.get());
+        R_Pair<vec3, ivec2> pair = pixel_impl(range_ordinate, this.palette.get());
         if(pair != null) {
           plot_x2(pair.a().xy().mult(pa.displayDensity()), (int)pair.b().x());
         }
@@ -1376,7 +1378,7 @@ public class R_Line2D extends R_Graphic {
     // without pixel density
     loadPixels();
     for(int i = 0 ; i < num_pixel ; i++) {
-      R_Pair<vec3, vec2> pair = pixel_impl(range_ordinate, palette.get());
+      R_Pair<vec3, ivec2> pair = pixel_impl(range_ordinate, palette.get());
       if(pair != null) {
         plot_x2(pair.a().xy(), (int)pair.b().x());
       }
@@ -1752,14 +1754,10 @@ public class R_Line2D extends R_Graphic {
     }
 
     
-    float [] alphas = new float[num_pixel];
-    // boolean alpha_is = false;
-
     int [] colors = palette.get(); // initialization
 
-
     for(int i = 0 ; i < num_pixel ; i++) {
-      R_Pair<vec3, vec2> pair = pixel_impl(i, range_ordinate, colors);
+      R_Pair<vec3, ivec2> pair = pixel_impl(i, range_ordinate, colors);
       if(pair != null) {
         // les coleur sont mises sur la pair.b();
         set_pixel(pair.a(), pair.b());
@@ -1767,14 +1765,15 @@ public class R_Line2D extends R_Graphic {
     }
 
     if(this.use_gradient_is) {
-      colors = gradient_classic_impl(cm, alphas, num_pixel);
+      colors = gradient_classic_impl(cm, num_pixel);
     }
 
     return colors;
   }
 
 
-  private int [] gradient_classic_impl(float [] cm, float [] alphas, int num_pix) {
+  private int [] gradient_classic_impl(float [] cm, int num_pix) {
+    float [] alphas = new float[num_pix];
     boolean alpha_is = false;
 
     int [] colors = palette.get();
@@ -1804,7 +1803,7 @@ public class R_Line2D extends R_Graphic {
     }
 
     // apply gradient without alpha chanel
-    if(!this.growth_is && this.use_gradient_is) {
+    if(!this.growth_is) {
       colors = palette.gradient(c_start, c_end, num_pix, RGB);
     }
 
@@ -1819,7 +1818,7 @@ public class R_Line2D extends R_Graphic {
     if(alpha_is) {
       pa.colorMode(RGB,1);
       // case gradient
-      if(this.use_gradient_is && colors.length == pixies.size()) {
+      if(colors.length == pixies.size()) {
         // for the future try to use a dirrefrent loop to be fast like for(R_Pix p : pixies)...
         for(int i = 0 ; i < colors.length ; i++) {
           R_Pix p = pixies.get(i);
@@ -1833,37 +1832,29 @@ public class R_Line2D extends R_Graphic {
           pixies.get(i).colour(c);
         }
       }
-      // case classic alpha
-      //
-      // 
-      // write code here
-      //
-      //
       pa.colorMode((int)cm[0],(int)cm[1],(int)cm[2],(int)cm[3],(int)cm[4]);    
     } else {
       for(int i = 0 ; i < colors.length ; i++) {
         pixies.get(i).colour(colors[i]);
       }
     }
-
     return colors;
-
   }
 
 
 
 
 
-  private R_Pair<vec3, vec2> pixel_impl(float range_ordinate, int... colours) {
+  private R_Pair<vec3, ivec2> pixel_impl(float range_ordinate, int... colours) {
     return pixel_impl(0, range_ordinate, colours);
   }
 
-  private R_Pair<vec3, vec2> pixel_impl(int index, float range_ordinate, int... colours) {
-    R_Pair<vec3, vec2> pair = null;
+  private R_Pair<vec3, ivec2> pixel_impl(int index, float range_ordinate, int... colours) {
+    R_Pair<vec3, ivec2> pair = null;
     // abs.x() is the position on the line
     vec2 abs = absolute_pos(range_ordinate);
     if(abs != null) {
-      pair = new R_Pair<vec3, vec2>();
+      pair = new R_Pair<vec3, ivec2>();
       vec2 pos = this.get_point(abs.x(), abs.y());
       int c = BLACK;
       int len = colours.length;
@@ -1875,18 +1866,18 @@ public class R_Line2D extends R_Graphic {
         c = colours[which];
       }
       pair.a(new vec3(pos.x(), pos.y(), abs.x()));
-      pair.b(new vec2(c, which));
+      pair.b(new ivec2(c, which));
     }
     return pair;
   }
 
-  private void set_pixel(vec3 pos, vec2 info) {
+  private void set_pixel(vec3 pos, ivec2 info) {
     R_Pix pix = new R_Pix();
     set_pixel_impl(pix, pos, info);
     pixies.add(pix);
   }
 
-  private void set_pixel_impl(R_Pix p, vec3 pos, vec2 info) {
+  private void set_pixel_impl(R_Pix p, vec3 pos, ivec2 info) {
     // the problem is from the round, the problem is by the buffering of x, y values
     if(this.other != null) {
       p.set_entry(round(pos.x()),round(pos.y()), this.other.width, this.other.height);
@@ -1894,8 +1885,8 @@ public class R_Line2D extends R_Graphic {
       p.set_entry(round(pos.x()),round(pos.y()), pa.g.width, pa.g.height);
     }
     p.z(pos.z());
-    p.colour((int)info.x());
-    p.id((int)info.y());
+    p.colour(info.x());
+    p.id(info.y());
   }
 
 
@@ -2143,7 +2134,7 @@ public class R_Line2D extends R_Graphic {
     int [] col = new int[level];
     if(!use_gradient_is) {
       for(int i = 0 ; i < level ; i++) {
-        col[i] = p.fill();
+        col[i] = p.colour();
       }
     } else {
       col = gradient_impl(p, level);
@@ -2152,7 +2143,7 @@ public class R_Line2D extends R_Graphic {
     R_Pix [] buf_growth = new R_Pix[level];
     buf_growth[0] = p.copy();
     buf_growth[0].w(dir);
-    buf_growth[0].fill(col[0]);
+    buf_growth[0].colour(col[0]);
     if(field_is && field != null) {
       growth_distribution_yes_field(field, buf_growth, col, p, level, step, half_fov, abs_pos);
     } else {
@@ -2231,7 +2222,7 @@ public class R_Line2D extends R_Graphic {
   }
 
   private void pixel_growth_add(vec3 coord, int col, R_Pix new_pix, R_Pix ref_pix, float abs_pos) {
-    set_pixel_impl(new_pix, new vec3(coord.x(),coord.y(), abs_pos), new vec2(col, ref_pix.id()));
+    set_pixel_impl(new_pix, new vec3(coord.x(),coord.y(), abs_pos), new ivec2(col, ref_pix.id()));
     pixies_growth.add(new_pix);
   }
   ////////////////////
