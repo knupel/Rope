@@ -70,6 +70,10 @@ import rope.vector.vec3;
 
 
 
+
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -85,6 +89,7 @@ public class R_Line2D extends R_Graphic {
   private boolean use_gradient_is;
   private ivec6 id = new ivec6(Integer.MIN_VALUE);
   private R_Colour palette;
+  private float [] color_mode = new float[5];
   
   /**
    * 
@@ -146,6 +151,7 @@ public class R_Line2D extends R_Graphic {
   }
 
   private void init() {
+    color_mode = getColorMode(pa.g);
     pixel_density_is(true);
     if(this.pa.pixelDensity == 1) {
       pixel_density_is(false);
@@ -1744,7 +1750,6 @@ public class R_Line2D extends R_Graphic {
    */
   public int [] set_pixels(float density, float thickness, R_Colour palette) {
     int num_pixel = (int)(dist() * density);
-    float [] cm = getColorMode(pa.g);
     if(thickness <= 0) {
       thickness = 0.1f;
     }
@@ -1761,20 +1766,20 @@ public class R_Line2D extends R_Graphic {
     for(int i = 0 ; i < num_pixel ; i++) {
       R_Pair<vec3, ivec2> pair = pixel_impl(i, range_ordinate, colors);
       if(pair != null) {
-        // les coleur sont mises sur la pair.b();
+        // colour is update on pair.b()
         set_pixel(pair.a(), pair.b());
       }
     }
 
     if(this.use_gradient_is) {
-      colors = gradient_classic_impl(cm, num_pixel);
+      colors = gradient_classic_impl(num_pixel);
     }
 
     return colors;
   }
 
 
-  private int [] gradient_classic_impl(float [] cm, int num_pix) {
+  private int [] gradient_classic_impl(int num_pix) {
     float [] alphas = new float[num_pix];
     boolean alpha_is = false;
 
@@ -1788,8 +1793,8 @@ public class R_Line2D extends R_Graphic {
     // check if there is an alpha chanel
     // if there is create an array of value alpha
     if(a_start != pa.g.colorModeA || a_end != pa.g.colorModeA) {
-      a_start /= cm[4];
-      a_end /= cm[4];
+      a_start /= color_mode[4];
+      a_end /= color_mode[4];
       alpha_is = true;
       float range = abs(a_start - a_end);
       float step = range / num_pix;
@@ -1824,18 +1829,11 @@ public class R_Line2D extends R_Graphic {
         // for the future try to use a dirrefrent loop to be fast like for(R_Pix p : pixies)...
         for(int i = 0 ; i < colors.length ; i++) {
           R_Pix p = pixies.get(i);
-          // float alpha = alphas[i];
-          // int c0 = pa.g.get((int)p.x(), (int)p.y());
-          // int c1 = colors[i];
-          // float ca = mix(red(c0), red(c1), alpha);
-          // float cb = mix(green(c0), green(c1), alpha);
-          // float cc = mix(blue(c0), blue(c1), alpha);
-          // int c = color(ca,cb,cc);
           int c = color_mix(p, colors[i], alphas[i]);
           pixies.get(i).colour(c);
         }
       }
-      pa.colorMode((int)cm[0],(int)cm[1],(int)cm[2],(int)cm[3],(int)cm[4]);    
+      pa.colorMode((int)color_mode[0],(int)color_mode[1],(int)color_mode[2],(int)color_mode[3],(int)color_mode[4]);    
     } else {
       for(int i = 0 ; i < colors.length ; i++) {
         pixies.get(i).colour(colors[i]);
@@ -1891,9 +1889,16 @@ public class R_Line2D extends R_Graphic {
     }
     p.z(pos.z());
     float alpha = pa.alpha(info.x());
-    int c = color_mix(p, info.x(), alpha);
+    int c = info.x();
+    // print_out("set_pixel_impl(R_Pix p, vec3 pos, ivec2 info) alpha", alpha);
+    if(alpha < pa.g.colorModeA) {
+      print_out("set_pixel_impl(R_Pix p, vec3 pos, ivec2 info) alpha", alpha);
+      pa.colorMode(RGB,1);
+      c = color_mix(p, info.x(), alpha / color_mode[4]);
+      pa.colorMode((int)color_mode[0],(int)color_mode[1],(int)color_mode[2],(int)color_mode[3],(int)color_mode[4]); 
+    }
+    
     p.colour(c);
-    // p.colour(info.x());
     p.id(info.y());
   }
 
