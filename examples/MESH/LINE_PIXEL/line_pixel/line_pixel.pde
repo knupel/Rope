@@ -2,11 +2,10 @@
 * Line2D pixel
 * with pixelDensity(2) or not
 *
-* Copyleft(c) 2022-2023
-* v 0.5.0
+* Copyleft(c) 2022-2026
+* v 0.6.0
 * @author @knupel
-* @see https://github.com/knupel/Rope/blob/master/src/rope/mesh/R_Line2D.java
-* 
+* @see https://github.com/knupel/Rope/
 */
 
 import rope.mesh.R_Line2D;
@@ -14,6 +13,7 @@ import rope.vector.vec2;
 import rope.core.Rope;
 import rope.pixo.R_Pix;
 
+PImage img;
 R_Line2D a;
 R_Line2D b;
 R_Line2D c;
@@ -30,7 +30,9 @@ float density_c = density_b;
 boolean use_pixel_density = false;
 
 void setup() {
-  size(600,600, P2D);
+  size(459,600,P2D);
+  img = loadImage("small_dame_hermine.jpg");
+  image(img,0,0);  
   // for the case you use pixelDensity, it's better to use show_pixels_x2() after
   use_pixel_density = true;
   pixelDensity(2);
@@ -40,7 +42,7 @@ void setup() {
 
 void draw() {
   println("FPS", (int)frameRate);
-  background(r.TENEBRE);
+  image(img,0,0);  
   stroke(255);
   if(!mousePressed) {
     a.show_pixels(); // static, before use it, it's necessry to use function set_pixels(float normal_position, int ... colour_arg) 

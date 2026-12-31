@@ -68,6 +68,8 @@ import rope.vector.vec3;
 
 
 
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1822,13 +1824,14 @@ public class R_Line2D extends R_Graphic {
         // for the future try to use a dirrefrent loop to be fast like for(R_Pix p : pixies)...
         for(int i = 0 ; i < colors.length ; i++) {
           R_Pix p = pixies.get(i);
-          float alpha = alphas[i];
-          int c0 = pa.g.get((int)p.x(), (int)p.y());
-          int c1 = colors[i];
-          float ca = mix(red(c0), red(c1), alpha);
-          float cb = mix(green(c0), green(c1), alpha);
-          float cc = mix(blue(c0), blue(c1), alpha);
-          int c = color(ca,cb,cc);
+          // float alpha = alphas[i];
+          // int c0 = pa.g.get((int)p.x(), (int)p.y());
+          // int c1 = colors[i];
+          // float ca = mix(red(c0), red(c1), alpha);
+          // float cb = mix(green(c0), green(c1), alpha);
+          // float cc = mix(blue(c0), blue(c1), alpha);
+          // int c = color(ca,cb,cc);
+          int c = color_mix(p, colors[i], alphas[i]);
           pixies.get(i).colour(c);
         }
       }
@@ -1840,6 +1843,8 @@ public class R_Line2D extends R_Graphic {
     }
     return colors;
   }
+
+
 
 
 
@@ -1885,7 +1890,10 @@ public class R_Line2D extends R_Graphic {
       p.set_entry(round(pos.x()),round(pos.y()), pa.g.width, pa.g.height);
     }
     p.z(pos.z());
-    p.colour(info.x());
+    float alpha = pa.alpha(info.x());
+    int c = color_mix(p, info.x(), alpha);
+    p.colour(c);
+    // p.colour(info.x());
     p.id(info.y());
   }
 
@@ -2248,6 +2256,15 @@ public class R_Line2D extends R_Graphic {
   ///////////////////
   // Utils PIXEL
   //////////////////////
+
+  private int color_mix(R_Pix p, int colour_top, float alpha) {
+    int c0 = pa.g.get((int)p.x(), (int)p.y());
+    int c1 = colour_top;
+    float ca = mix(red(c0), red(c1), alpha);
+    float cb = mix(green(c0), green(c1), alpha);
+    float cc = mix(blue(c0), blue(c1), alpha);
+    return color(ca,cb,cc);
+  }
 
   /**
    * 
