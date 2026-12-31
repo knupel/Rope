@@ -74,6 +74,9 @@ import rope.vector.vec3;
 
 
 
+
+
+
 public class R_Line2D extends R_Graphic {
   protected vec3 a;
   protected vec3 b;
@@ -1775,9 +1778,11 @@ public class R_Line2D extends R_Graphic {
       colors = gradient_classic_impl(num_pixel);
     }
 
+    if(this.use_gradient_is && this.growth_is) {
+        colors = gradient_growth_impl();
+    }
     return colors;
   }
-
 
   private int [] gradient_classic_impl(int num_pix) {
     float [] alphas = new float[num_pix];
@@ -1890,14 +1895,11 @@ public class R_Line2D extends R_Graphic {
     p.z(pos.z());
     float alpha = pa.alpha(info.x());
     int c = info.x();
-    // print_out("set_pixel_impl(R_Pix p, vec3 pos, ivec2 info) alpha", alpha);
     if(alpha < pa.g.colorModeA) {
-      print_out("set_pixel_impl(R_Pix p, vec3 pos, ivec2 info) alpha", alpha);
       pa.colorMode(RGB,1);
       c = color_mix(p, info.x(), alpha / color_mode[4]);
       pa.colorMode((int)color_mode[0],(int)color_mode[1],(int)color_mode[2],(int)color_mode[3],(int)color_mode[4]); 
     }
-    
     p.colour(c);
     p.id(info.y());
   }
@@ -2237,6 +2239,15 @@ public class R_Line2D extends R_Graphic {
   private void pixel_growth_add(vec3 coord, int col, R_Pix new_pix, R_Pix ref_pix, float abs_pos) {
     set_pixel_impl(new_pix, new vec3(coord.x(),coord.y(), abs_pos), new ivec2(col, ref_pix.id()));
     pixies_growth.add(new_pix);
+  }
+
+
+  private int [] gradient_growth_impl() {
+    int [] colors = palette.get();
+    for(int i = 0 ; i < pixies.size() ; i++) {
+      pixies.get(i).colour(colors[0]);
+    }
+    return colors;
   }
   ////////////////////
   // END GROWTH PIXEL

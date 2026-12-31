@@ -2,7 +2,7 @@
  * 
  * color example
  * 2023-2026
- * v 0.1.3
+ * v 0.1.4
  * 
 */
 
@@ -73,7 +73,7 @@ void show() {
   
 
   // b.palette(r.MAGENTA, r.YELLOW);
-  b.palette(r.MAGENTA, r.CYAN, r.YELLOW); // with gradient is not possible to use more than 2 colors
+  b.palette(r.MAGENTA, r.YELLOW, r.CYAN); // with gradient is not possible to use more than 2 colors
   b.set_pixels(density);
   b.growth(len,step, 0, -PI/4, PI/4);
   b.show_pixels();

@@ -206,7 +206,10 @@ int [] init(vec2 pos, R_Line2D line, int start_color, int end_color) {
     int pix_height = 5;
     int pix_density_width = 20;
     line.palette(start_color, end_color);
-    line.use_gradient_is(true); // Only work with 2 colors
+    
+    // Only work with 2 colors, no more, no less
+    // and we cannot use alpha values
+    line.use_gradient_is(true); 
     arr = line.set_pixels(pix_density_width,pix_height);
     return arr;
 }
